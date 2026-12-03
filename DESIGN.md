@@ -2,22 +2,22 @@
 name: Accelerate Lab
 description: Technical Editorial digital engineering studio design system (Light + Dark OKLCH, Rethink Sans / Golos Text / Fragment Mono)
 colors:
-  paper: "oklch(97.8% 0.004 172)"
-  paper-2: "oklch(94.8% 0.006 172)"
-  surface: "oklch(99.3% 0.002 172)"
+  paper: "oklch(98.5% 0.005 225)"
+  paper-2: "oklch(95.5% 0.006 225)"
+  surface: "oklch(99.5% 0.005 225)"
   ink: "oklch(18% 0.014 225)"
-  ink-muted: "oklch(43% 0.014 225)"
-  rule: "oklch(86% 0.008 172)"
-  rule-strong: "oklch(66% 0.012 172)"
-  accent: "oklch(68% 0.145 172)"
-  accent-hover: "oklch(63% 0.15 172)"
-  accent-ink: "oklch(15% 0.02 172)"
-  accent-text: "oklch(43% 0.115 172)"
-  accent-soft: "oklch(93% 0.025 172)"
-  focus: "oklch(46% 0.14 172)"
-  whatsapp: "oklch(47% 0.115 152)"
-  whatsapp-hover: "oklch(42% 0.12 152)"
-  whatsapp-ink: "oklch(98.5% 0.004 152)"
+  ink-muted: "oklch(44% 0.012 225)"
+  rule: "oklch(88% 0.006 225)"
+  rule-strong: "oklch(68% 0.01 225)"
+  accent: "oklch(20% 0.015 225)"
+  accent-hover: "oklch(28% 0.015 225)"
+  accent-ink: "oklch(98.5% 0.005 225)"
+  accent-text: "oklch(39% 0.075 178)"
+  accent-soft: "oklch(95% 0.014 178)"
+  focus: "oklch(40% 0.085 178)"
+  whatsapp: "oklch(34% 0.068 158)"
+  whatsapp-hover: "oklch(28% 0.068 158)"
+  whatsapp-ink: "oklch(98.5% 0.005 158)"
   danger: "oklch(50% 0.18 25)"
 typography:
   display:
@@ -89,30 +89,30 @@ Accelerate Lab (PT Akselerasi Digital Mandiri) communicates senior engineering a
 This system explicitly rejects frosted glassmorphism (`backdrop-blur`), neon glowing blobs, cursor-following DOM trailers, animated status pulsing dots (`animate-ping`/`animate-pulse`), decorative uppercase kickers above headings, and cards nested inside cards.
 
 **Key Characteristics:**
-- OKLCH dual-mode token system centered on Accelerate Teal (hue 172) calibrated to WCAG 2.2 AA/AAA contrast in both light and dark modes
+- Light-first OKLCH dual-mode token system pairing Monochrome Slate Ink CTAs with Muted Pine-Teal (hue 178) calibrated to WCAG 2.2 AA/AAA contrast in both modes
 - Three self-hosted Latin + Latin-ext WOFF2 font families (`Rethink Sans`, `Golos Text`, `Fragment Mono`)
 - Single-layer hairline containment (`.surface-panel` and hairline horizontal/vertical rules) with zero nested card stacks
 - Generous interactive touch geometry (`min-h-[44px]` across buttons, links, accordions, tabs, and inputs)
 
 ## Colors
 
-One chromatic accent family (Accelerate Teal, hue 172) paired with neutral teal-gray paper surfaces in Light mode and deep blue-slate surfaces in Dark mode, plus an accessible WhatsApp semantic action token.
+Neutral white/slate paper canvas paired with Monochrome Deep Slate Ink primary controls, one restrained Muted Pine-Teal semantic text/focus family (hue 178), and a calm forest-emerald WhatsApp action token.
 
 ### Primary
-- **Accelerate Teal** (`oklch(68% 0.145 172)` light / `oklch(74% 0.14 172)` dark): Primary CTA button fills, active tab pills, and active indicator bars; always paired with `--color-accent-ink` dark text (`oklch(15% 0.02 172)`) for >8:1 contrast.
-- **Teal Accent Ink** (`oklch(43% 0.115 172)` light / `oklch(78% 0.13 172)` dark): Accessible inline link and highlight text color on paper and surface backgrounds.
+- **Monochrome Slate Ink** (`oklch(20% 0.015 225)` light / `oklch(93% 0.006 225)` dark): Primary CTA button fills and active tab pills, paired with `--color-accent-ink` (`oklch(98.5% 0.005 225)` light / `oklch(15% 0.014 225)` dark) for >13:1 contrast.
+- **Muted Pine-Teal** (`oklch(39% 0.075 178)` light / `oklch(78% 0.065 178)` dark): Accessible inline link, icon highlight, and hover tint (`--color-accent-soft`) text color.
 
 ### Secondary
-- **WhatsApp Action Emerald** (`oklch(47% 0.115 152)` light / `oklch(72% 0.155 152)` dark): Dedicated direct-WhatsApp action controls and floating trigger.
+- **Restrained Forest Emerald** (`oklch(34% 0.068 158)` light / `oklch(72% 0.078 158)` dark): Dedicated understated direct-WhatsApp action controls and floating trigger.
 
 ### Neutral
-- **Paper** (`oklch(97.8% 0.004 172)` light / `oklch(14.5% 0.015 225)` dark): Primary viewport background.
-- **Paper Well** (`oklch(94.8% 0.006 172)` light / `oklch(18.5% 0.016 225)` dark): Alternated section bands and header well backgrounds.
-- **Surface** (`oklch(99.3% 0.002 172)` light / `oklch(20.5% 0.016 225)` dark): Primary content panels, inputs, modals, and drawers.
-- **Ink & Muted Ink** (`oklch(18% 0.014 225)` / `oklch(43% 0.014 225)` light; `oklch(94.5% 0.005 172)` / `oklch(75% 0.012 220)` dark): Body copy, headings, and secondary metadata.
-- **Hairline Rules** (`oklch(86% 0.008 172)` light / `oklch(29% 0.015 225)` dark): 1px structural borders and dividers.
+- **Paper** (`oklch(98.5% 0.005 225)` light / `oklch(14.5% 0.012 225)` dark): Primary viewport background.
+- **Paper Well** (`oklch(95.5% 0.006 225)` light / `oklch(18.5% 0.013 225)` dark): Alternated section bands and header well backgrounds.
+- **Surface** (`oklch(99.5% 0.005 225)` light / `oklch(21% 0.013 225)` dark): Primary content panels, inputs, modals, and drawers.
+- **Ink & Muted Ink** (`oklch(18% 0.014 225)` / `oklch(44% 0.012 225)` light; `oklch(94.5% 0.005 225)` / `oklch(74% 0.01 225)` dark): Body copy, headings, and secondary metadata.
+- **Hairline Rules** (`oklch(88% 0.006 225)` light / `oklch(29% 0.012 225)` dark): 1px structural borders and dividers.
 
-**The Single-Accent Restraint Rule.** Chromatic Accelerate Teal appears strictly on primary CTAs, active navigation/tab state, focus rings, and essential inline accents — never as ambient blurred canvas orbs.
+**The Single-Accent Restraint Rule.** Chromatic Muted Pine-Teal appears strictly on secondary text links, focus rings, and essential status highlights — never as loud full-width button floods or ambient blurred canvas orbs.
 
 ## Typography
 

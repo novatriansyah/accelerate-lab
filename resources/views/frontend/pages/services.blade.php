@@ -139,7 +139,7 @@
     </div>
 </section>
 
-<section class="py-16 md:py-20 border-t border-[var(--color-rule)] bg-[var(--color-paper-2)]/50 motion-reveal">
+<section class="py-16 md:py-20 border-t border-[var(--color-rule)] bg-[var(--color-paper-2)]/50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-12">
             <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">
@@ -175,5 +175,7 @@
         </div>
     </div>
 </section>
+
+@include('frontend.components.engagement-models')
 
 @endsection

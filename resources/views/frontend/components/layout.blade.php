@@ -38,12 +38,12 @@
     <meta name="twitter:description" content="{{ $pageDescription }}">
     <meta name="twitter:image" content="{{ $pageOgImage }}">
 
-    {{-- Pre-Hydration Theme Guard --}}
+    {{-- Pre-Hydration Theme Guard (Light-First Default) --}}
     <script>
         (function() {
             try {
                 var theme = localStorage.getItem('theme');
-                if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                if (theme === 'dark') {
                     document.documentElement.classList.add('dark');
                 } else {
                     document.documentElement.classList.remove('dark');

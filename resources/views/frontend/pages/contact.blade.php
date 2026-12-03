@@ -262,4 +262,6 @@
     </div>
 </section>
 
+@include('frontend.components.engagement-models')
+
 @endsection

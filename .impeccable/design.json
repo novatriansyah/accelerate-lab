@@ -7,26 +7,26 @@
       "paper": {
         "role": "neutral",
         "displayName": "Paper",
-        "canonical": "oklch(97.8% 0.004 172)",
-        "tonalRamp": ["oklch(99.3% 0.002 172)", "oklch(97.8% 0.004 172)", "oklch(94.8% 0.006 172)", "oklch(86% 0.008 172)"]
+        "canonical": "oklch(98.5% 0.005 225)",
+        "tonalRamp": ["oklch(99.5% 0.005 225)", "oklch(98.5% 0.005 225)", "oklch(95.5% 0.006 225)", "oklch(88% 0.006 225)"]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Slate Ink",
         "canonical": "oklch(18% 0.014 225)",
-        "tonalRamp": ["oklch(18% 0.014 225)", "oklch(43% 0.014 225)", "oklch(66% 0.012 172)"]
+        "tonalRamp": ["oklch(18% 0.014 225)", "oklch(44% 0.012 225)", "oklch(68% 0.01 225)"]
       },
       "accent": {
         "role": "primary",
-        "displayName": "Accelerate Teal",
-        "canonical": "oklch(68% 0.145 172)",
-        "tonalRamp": ["oklch(93% 0.025 172)", "oklch(68% 0.145 172)", "oklch(63% 0.15 172)", "oklch(43% 0.115 172)"]
+        "displayName": "Monochrome Slate Ink & Muted Pine-Teal",
+        "canonical": "oklch(20% 0.015 225)",
+        "tonalRamp": ["oklch(95% 0.014 178)", "oklch(39% 0.075 178)", "oklch(28% 0.015 225)", "oklch(20% 0.015 225)"]
       },
       "whatsapp": {
         "role": "secondary",
-        "displayName": "WhatsApp Emerald",
-        "canonical": "oklch(47% 0.115 152)",
-        "tonalRamp": ["oklch(98.5% 0.004 152)", "oklch(47% 0.115 152)", "oklch(42% 0.12 152)"]
+        "displayName": "Restrained Forest Emerald",
+        "canonical": "oklch(34% 0.068 158)",
+        "tonalRamp": ["oklch(98.5% 0.005 158)", "oklch(34% 0.068 158)", "oklch(28% 0.068 158)"]
       }
     },
     "typographyMeta": {
@@ -57,7 +57,7 @@
       "refersTo": "button-primary",
       "description": "High-contrast primary action control sized at >=44px height.",
       "html": "<button type=\"button\" class=\"ds-btn-primary\">Schedule Business Consultation</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 12px 20px; border-radius: 0.5rem; border: 1px solid oklch(68% 0.145 172); background: oklch(68% 0.145 172); color: oklch(15% 0.02 172); font-family: 'Golos Text', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1), transform 140ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: oklch(63% 0.15 172); border-color: oklch(63% 0.15 172); } .ds-btn-primary:active { transform: scale(0.985); } .ds-btn-primary:focus-visible { outline: 2px solid oklch(46% 0.14 172); outline-offset: 2px; }"
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 12px 20px; border-radius: 0.5rem; border: 1px solid oklch(20% 0.015 225); background: oklch(20% 0.015 225); color: oklch(98.5% 0.005 225); font-family: 'Golos Text', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1), transform 140ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: oklch(28% 0.015 225); border-color: oklch(28% 0.015 225); } .ds-btn-primary:active { transform: scale(0.985); } .ds-btn-primary:focus-visible { outline: 2px solid oklch(40% 0.085 178); outline-offset: 2px; }"
     },
     {
       "name": "Outline Editorial Button",
@@ -65,7 +65,7 @@
       "refersTo": "button-outline",
       "description": "Secondary transparent action control with hairline border.",
       "html": "<button type=\"button\" class=\"ds-btn-outline\">View All Projects</button>",
-      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 12px 20px; border-radius: 0.5rem; border: 1px solid oklch(66% 0.012 172); background: transparent; color: oklch(18% 0.014 225); font-family: 'Golos Text', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 140ms, border-color 140ms, color 140ms; } .ds-btn-outline:hover { background: oklch(93% 0.025 172); border-color: oklch(43% 0.115 172); color: oklch(43% 0.115 172); } .ds-btn-outline:focus-visible { outline: 2px solid oklch(46% 0.14 172); outline-offset: 2px; }"
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 12px 20px; border-radius: 0.5rem; border: 1px solid oklch(68% 0.01 225); background: transparent; color: oklch(18% 0.014 225); font-family: 'Golos Text', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 140ms, border-color 140ms, color 140ms; } .ds-btn-outline:hover { background: oklch(95% 0.014 178); border-color: oklch(39% 0.075 178); color: oklch(39% 0.075 178); } .ds-btn-outline:focus-visible { outline: 2px solid oklch(40% 0.085 178); outline-offset: 2px; }"
     },
     {
       "name": "WhatsApp Action Button",
@@ -73,7 +73,7 @@
       "refersTo": "button-whatsapp",
       "description": "Direct engineering desk WhatsApp link/button calibrated for light and dark legibility.",
       "html": "<button type=\"button\" class=\"ds-btn-whatsapp\">Chat Directly via WhatsApp</button>",
-      "css": ".ds-btn-whatsapp { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 12px 20px; border-radius: 0.5rem; border: 1px solid oklch(47% 0.115 152); background: transparent; color: oklch(47% 0.115 152); font-family: 'Golos Text', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 140ms, color 140ms; } .ds-btn-whatsapp:hover { background: oklch(47% 0.115 152); color: oklch(98.5% 0.004 152); } .ds-btn-whatsapp:focus-visible { outline: 2px solid oklch(46% 0.14 172); outline-offset: 2px; }"
+      "css": ".ds-btn-whatsapp { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 12px 20px; border-radius: 0.5rem; border: 1px solid oklch(34% 0.068 158); background: transparent; color: oklch(34% 0.068 158); font-family: 'Golos Text', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 140ms, color 140ms; } .ds-btn-whatsapp:hover { background: oklch(34% 0.068 158); color: oklch(98.5% 0.005 158); } .ds-btn-whatsapp:focus-visible { outline: 2px solid oklch(40% 0.085 178); outline-offset: 2px; }"
     },
     {
       "name": "Editorial Form Input",
@@ -81,19 +81,19 @@
       "refersTo": "input-editorial",
       "description": "48px tall accessible input with clear invalid state handling.",
       "html": "<input type=\"text\" class=\"ds-input\" placeholder=\"Nova Triansyah\" aria-label=\"Full Name\" />",
-      "css": ".ds-input { width: 100%; min-height: 48px; padding: 12px 16px; border-radius: 0.5rem; border: 1px solid oklch(66% 0.012 172); background: oklch(99.3% 0.002 172); color: oklch(18% 0.014 225); font-family: 'Golos Text', sans-serif; font-size: 0.9375rem; outline: none; transition: border-color 140ms; } .ds-input:focus { border-color: oklch(46% 0.14 172); } .ds-input[aria-invalid='true'] { border-color: oklch(50% 0.18 25); }"
+      "css": ".ds-input { width: 100%; min-height: 48px; padding: 12px 16px; border-radius: 0.5rem; border: 1px solid oklch(68% 0.01 225); background: oklch(99.5% 0.005 225); color: oklch(18% 0.014 225); font-family: 'Golos Text', sans-serif; font-size: 0.9375rem; outline: none; transition: border-color 140ms; } .ds-input:focus { border-color: oklch(40% 0.085 178); } .ds-input[aria-invalid='true'] { border-color: oklch(50% 0.18 25); }"
     },
     {
       "name": "Surface Panel Card",
       "kind": "card",
       "description": "Single-layer editorial panel separated by hairline rules rather than shadows or inner card boxes.",
       "html": "<div class=\"ds-panel\"><h3>Architectural Precision from Day One</h3><p>Scoped directly by senior engineering leadership.</p></div>",
-      "css": ".ds-panel { padding: 24px; border-radius: 0.75rem; border: 1px solid oklch(86% 0.008 172); background: oklch(99.3% 0.002 172); color: oklch(18% 0.014 225); font-family: 'Golos Text', sans-serif; } .ds-panel h3 { margin: 0 0 8px; font-family: 'Rethink Sans', sans-serif; font-size: 1.125rem; font-weight: 700; } .ds-panel p { margin: 0; color: oklch(43% 0.014 225); font-size: 0.875rem; line-height: 1.6; }"
+      "css": ".ds-panel { padding: 24px; border-radius: 0.75rem; border: 1px solid oklch(88% 0.006 225); background: oklch(99.5% 0.005 225); color: oklch(18% 0.014 225); font-family: 'Golos Text', sans-serif; } .ds-panel h3 { margin: 0 0 8px; font-family: 'Rethink Sans', sans-serif; font-size: 1.125rem; font-weight: 700; } .ds-panel p { margin: 0; color: oklch(44% 0.012 225); font-size: 0.875rem; line-height: 1.6; }"
     }
   ],
   "narrative": {
     "northStar": "The Technical Engineering Ledger",
-    "overview": "Accelerate Lab communicates senior engineering authority through crisp typographic hierarchy, real production outcomes, and calm spatial pacing rather than SaaS ornament. Dual-mode OKLCH paper and dark slate surfaces pair cleanly with Accelerate Teal (hue 172) and self-hosted Rethink Sans, Golos Text, and Fragment Mono fonts.",
+    "overview": "Accelerate Lab communicates senior engineering authority through crisp light-first typographic hierarchy, real production outcomes, and calm spatial pacing rather than SaaS ornament. Dual-mode OKLCH neutral surfaces pair Monochrome Slate Ink controls with restrained Muted Pine-Teal (hue 178) and self-hosted Rethink Sans, Golos Text, and Fragment Mono fonts.",
     "keyCharacteristics": [
       "OKLCH dual-mode palette calibrated for WCAG 2.2 AA contrast",
       "Zero decorative hero kickers, card-in-card nesting, or blur orbs",

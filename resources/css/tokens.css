@@ -64,27 +64,27 @@
   --font-sans: "Golos Text", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Fragment Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Light Mode OKLCH Surfaces & Ink (WCAG AA/AAA calibrated) */
-  --color-paper: oklch(97.8% 0.004 172);
-  --color-paper-2: oklch(94.8% 0.006 172);
-  --color-surface: oklch(99.3% 0.002 172);
+  /* Light Mode OKLCH Surfaces & Ink (Light-First Monochrome Corporate) */
+  --color-paper: oklch(98.5% 0.005 225);
+  --color-paper-2: oklch(95.5% 0.006 225);
+  --color-surface: oklch(99.5% 0.005 225);
   --color-ink: oklch(18% 0.014 225);
-  --color-ink-muted: oklch(43% 0.014 225);
-  --color-rule: oklch(86% 0.008 172);
-  --color-rule-strong: oklch(66% 0.012 172);
+  --color-ink-muted: oklch(44% 0.012 225);
+  --color-rule: oklch(88% 0.006 225);
+  --color-rule-strong: oklch(68% 0.01 225);
 
-  /* Brand Signal: Accelerate Teal (Hue 172) */
-  --color-accent: oklch(68% 0.145 172);
-  --color-accent-hover: oklch(63% 0.15 172);
-  --color-accent-ink: oklch(15% 0.02 172);
-  --color-accent-text: oklch(43% 0.115 172);
-  --color-accent-soft: oklch(93% 0.025 172);
-  --color-focus: oklch(46% 0.14 172);
+  /* Brand Signal: Deep Slate Ink Primary CTA + Muted Pine-Teal Accent */
+  --color-accent: oklch(20% 0.015 225);
+  --color-accent-hover: oklch(28% 0.015 225);
+  --color-accent-ink: oklch(98.5% 0.005 225);
+  --color-accent-text: oklch(39% 0.075 178);
+  --color-accent-soft: oklch(95% 0.014 178);
+  --color-focus: oklch(40% 0.085 178);
 
-  /* WhatsApp Action Pair */
-  --color-whatsapp: oklch(47% 0.115 152);
-  --color-whatsapp-hover: oklch(42% 0.12 152);
-  --color-whatsapp-ink: oklch(98.5% 0.004 152);
+  /* WhatsApp Action Pair (Restrained Forest Pine) */
+  --color-whatsapp: oklch(34% 0.068 158);
+  --color-whatsapp-hover: oklch(28% 0.068 158);
+  --color-whatsapp-ink: oklch(98.5% 0.005 158);
 
   /* Semantic Feedback */
   --color-danger: oklch(50% 0.18 25);
@@ -101,24 +101,24 @@
 .dark {
   color-scheme: dark;
 
-  --color-paper: oklch(14.5% 0.015 225);
-  --color-paper-2: oklch(18.5% 0.016 225);
-  --color-surface: oklch(20.5% 0.016 225);
-  --color-ink: oklch(94.5% 0.005 172);
-  --color-ink-muted: oklch(75% 0.012 220);
-  --color-rule: oklch(29% 0.015 225);
-  --color-rule-strong: oklch(48% 0.015 220);
+  --color-paper: oklch(14.5% 0.012 225);
+  --color-paper-2: oklch(18.5% 0.013 225);
+  --color-surface: oklch(21% 0.013 225);
+  --color-ink: oklch(94.5% 0.005 225);
+  --color-ink-muted: oklch(74% 0.01 225);
+  --color-rule: oklch(29% 0.012 225);
+  --color-rule-strong: oklch(47% 0.012 225);
 
-  --color-accent: oklch(74% 0.14 172);
-  --color-accent-hover: oklch(79% 0.14 172);
-  --color-accent-ink: oklch(14% 0.02 172);
-  --color-accent-text: oklch(78% 0.13 172);
-  --color-accent-soft: oklch(24% 0.04 172);
-  --color-focus: oklch(78% 0.14 172);
+  --color-accent: oklch(93% 0.006 225);
+  --color-accent-hover: oklch(86% 0.008 225);
+  --color-accent-ink: oklch(15% 0.014 225);
+  --color-accent-text: oklch(78% 0.065 178);
+  --color-accent-soft: oklch(25% 0.025 178);
+  --color-focus: oklch(78% 0.075 178);
 
-  --color-whatsapp: oklch(72% 0.155 152);
-  --color-whatsapp-hover: oklch(77% 0.155 152);
-  --color-whatsapp-ink: oklch(15% 0.03 152);
+  --color-whatsapp: oklch(72% 0.078 158);
+  --color-whatsapp-hover: oklch(78% 0.078 158);
+  --color-whatsapp-ink: oklch(15% 0.02 158);
 
   --color-danger: oklch(70% 0.16 25);
   --color-danger-soft: oklch(24% 0.05 25);
