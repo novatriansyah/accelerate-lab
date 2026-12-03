@@ -1,90 +1,46 @@
 @php
-    $legalName = \App\Models\SiteSetting::get('legal_name', 'PT Akselerasi Digital Mandiri');
+    $studioData = $studio ?? \App\Support\StudioContext::fromSettings($settings ?? collect());
+    $legalName = $studioData['legal_name'];
 @endphp
 
-<section class="relative py-8 border-y border-slate-200/70 dark:border-white/5 bg-slate-50/50 dark:bg-[#070B14]/60 backdrop-blur-sm overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
-            
-            {{-- Legal Entity Anchor --}}
-            <div class="flex items-center gap-3 shrink-0">
-                <div class="w-10 h-10 rounded-xl bg-[#00BFA5]/10 border border-[#00BFA5]/25 flex items-center justify-center text-[#00BFA5]">
-                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
-                    </svg>
+<section aria-label="Legal and engineering guarantees" class="border-y border-[var(--color-rule)] bg-[var(--color-paper-2)]/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-4 flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--color-accent-soft)] border border-[var(--color-rule)] flex items-center justify-center text-[var(--color-accent-text)] shrink-0">
+                    <x-app-icon name="shield" class="w-5 h-5" />
                 </div>
                 <div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs font-mono font-bold tracking-wider uppercase text-slate-900 dark:text-white">
-                            {{ $legalName }}
-                        </span>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-sm font-semibold text-[var(--color-ink)]">{{ $legalName }}</span>
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-[var(--color-accent-soft)] text-[var(--color-accent-text)] border border-[var(--color-rule)]">
                             Registered Entity
                         </span>
                     </div>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">
-                        Digital Innovation &amp; Software Engineering Studio
+                    <p class="text-xs text-[var(--color-ink-muted)] mt-0.5">
+                        Digital Engineering &amp; Software Studio
                     </p>
                 </div>
             </div>
 
-            {{-- Verifiable Methodology & Compliance Grid --}}
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6 w-full lg:w-auto text-xs font-mono">
-                
-                {{-- PDP Law Compliance --}}
-                <div class="flex items-center gap-2.5 text-slate-700 dark:text-slate-300">
-                    <span class="w-2 h-2 rounded-full bg-[#00BFA5]"></span>
-                    <div>
-                        <div class="font-bold text-slate-900 dark:text-white">
-                            PDP Law Compliant
-                        </div>
-                        <div class="text-[11px] text-slate-500 dark:text-slate-400">
-                            Data Privacy Standard
-                        </div>
-                    </div>
+            <dl class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-5 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[var(--color-rule)] lg:pl-6">
+                <div>
+                    <dt class="text-xs font-semibold text-[var(--color-ink)]">PDP Law Compliant</dt>
+                    <dd class="text-xs text-[var(--color-ink-muted)] mt-0.5">UU PDP No. 27/2022 Standard</dd>
                 </div>
-
-                {{-- NDA Ready --}}
-                <div class="flex items-center gap-2.5 text-slate-700 dark:text-slate-300">
-                    <span class="w-2 h-2 rounded-full bg-[#00BFA5]"></span>
-                    <div>
-                        <div class="font-bold text-slate-900 dark:text-white">
-                            Bilateral NDA Ready
-                        </div>
-                        <div class="text-[11px] text-slate-500 dark:text-slate-400">
-                            Full Confidentiality
-                        </div>
-                    </div>
+                <div>
+                    <dt class="text-xs font-semibold text-[var(--color-ink)]">Bilateral NDA Ready</dt>
+                    <dd class="text-xs text-[var(--color-ink-muted)] mt-0.5">Strict Confidentiality</dd>
                 </div>
-
-                {{-- 100% Client Code Ownership --}}
-                <div class="flex items-center gap-2.5 text-slate-700 dark:text-slate-300">
-                    <span class="w-2 h-2 rounded-full bg-[#00BFA5]"></span>
-                    <div>
-                        <div class="font-bold text-slate-900 dark:text-white">
-                            100% Client Code Ownership
-                        </div>
-                        <div class="text-[11px] text-slate-500 dark:text-slate-400">
-                            Zero Vendor Lock-in
-                        </div>
-                    </div>
+                <div>
+                    <dt class="text-xs font-semibold text-[var(--color-ink)]">100% Client Code Ownership</dt>
+                    <dd class="text-xs text-[var(--color-ink-muted)] mt-0.5">Zero Vendor Lock-in</dd>
                 </div>
-
-                {{-- Dedicated Engineering Support --}}
-                <div class="flex items-center gap-2.5 text-slate-700 dark:text-slate-300">
-                    <span class="w-2 h-2 rounded-full bg-[#00BFA5]"></span>
-                    <div>
-                        <div class="font-bold text-slate-900 dark:text-white">
-                            Dedicated Engineering Support
-                        </div>
-                        <div class="text-[11px] text-slate-500 dark:text-slate-400">
-                            Guaranteed Response &lt; 2 Hours
-                        </div>
-                    </div>
+                <div>
+                    <dt class="text-xs font-semibold text-[var(--color-ink)]">Dedicated Engineering Support</dt>
+                    <dd class="text-xs text-[var(--color-ink-muted)] mt-0.5">Guaranteed Response &lt; 2 Hours</dd>
                 </div>
-
-            </div>
-
+            </dl>
         </div>
     </div>
 </section>

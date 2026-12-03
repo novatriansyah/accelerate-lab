@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class Service extends Model
 {
@@ -34,4 +35,10 @@ class Service extends Model
         'benefits' => 'array',
         'has_custom_page' => 'boolean',
     ];
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => Cache::forget('global_services'));
+        static::deleted(fn () => Cache::forget('global_services'));
+    }
 }

@@ -1,120 +1,97 @@
-<header role="banner" class="relative z-50">
-    {{-- Accelerate Lab Floating Island Capsule Navbar --}}
+<header role="banner" class="sticky top-0 z-50 border-b border-[var(--color-rule)] bg-[var(--color-paper)]/95 backdrop-blur-md">
     <div id="floating-island-navbar"
          x-data="{ isOpen: false }"
-         class="fixed top-5 left-1/2 -translate-x-1/2 z-50 mx-auto flex w-[92%] max-w-[1140px] items-center justify-between rounded-full bg-white/85 dark:bg-[#090D16]/85 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 px-4 sm:px-6 py-2.5 shadow-xl shadow-slate-900/5 dark:shadow-2xl transition-all duration-300">
-        
-        {{-- Brand Logo --}}
-        <a href="{{ route('home') }}" class="flex items-center gap-2 group" aria-label="Accelerate Lab - Home">
-            <div class="flex items-center gap-1 font-instrumentsans text-xl font-bold tracking-tight">
-                <span class="text-slate-900 dark:text-white transition-colors">Accelerate</span>
-                <span class="text-[#00BFA5] font-mono font-normal" aria-hidden="true">/&gt;</span>
-                <span class="text-slate-900 dark:text-white transition-colors">Lab</span>
-            </div>
+         @keydown.escape.window="isOpen = false"
+         class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-[72px] flex items-center justify-between gap-4">
+
+        {{-- Brand Wordmark --}}
+        <a href="{{ route('home') }}" class="inline-flex items-center gap-1 font-display text-lg sm:text-xl font-bold tracking-tight text-[var(--color-ink)] min-h-[44px]" aria-label="Accelerate Lab - Home">
+            <span>Accelerate</span>
+            <span class="font-mono font-normal text-[var(--color-accent-text)]" aria-hidden="true">/&gt;</span>
+            <span>Lab</span>
         </a>
 
-        {{-- Desktop Navigation Links --}}
+        {{-- Desktop Navigation --}}
         <nav aria-label="Main navigation" class="hidden md:flex items-center gap-1">
-            <a href="{{ route('home') }}"
-               class="px-4 py-2 rounded-full text-sm font-medium transition-all {{ request()->routeIs('home') ? 'bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white font-semibold' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/60 dark:hover:bg-white/5' }}">
-                Home
-            </a>
-            <a href="{{ route('services') }}"
-               class="px-4 py-2 rounded-full text-sm font-medium transition-all {{ request()->routeIs('services') || request()->routeIs('service') ? 'bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white font-semibold' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/60 dark:hover:bg-white/5' }}">
-                Services
-            </a>
-            <a href="{{ route('case-studies') }}"
-               class="px-4 py-2 rounded-full text-sm font-medium transition-all {{ request()->routeIs('case-studies') || request()->routeIs('project') ? 'bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white font-semibold' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/60 dark:hover:bg-white/5' }}">
-                Case Studies
-            </a>
-            <a href="{{ route('about') }}"
-               class="px-4 py-2 rounded-full text-sm font-medium transition-all {{ request()->routeIs('about') ? 'bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white font-semibold' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/60 dark:hover:bg-white/5' }}">
-                About
-            </a>
-            <a href="{{ route('contact') }}"
-               class="px-4 py-2 rounded-full text-sm font-medium transition-all {{ request()->routeIs('contact') ? 'bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white font-semibold' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/60 dark:hover:bg-white/5' }}">
-                Contact
-            </a>
+            @php
+                $navItems = [
+                    ['label' => 'Home', 'route' => 'home', 'active' => request()->routeIs('home')],
+                    ['label' => 'Services', 'route' => 'services', 'active' => request()->routeIs('services') || request()->routeIs('service')],
+                    ['label' => 'Case Studies', 'route' => 'case-studies', 'active' => request()->routeIs('case-studies') || request()->routeIs('project')],
+                    ['label' => 'About', 'route' => 'about', 'active' => request()->routeIs('about')],
+                    ['label' => 'Contact', 'route' => 'contact', 'active' => request()->routeIs('contact')],
+                ];
+            @endphp
+            @foreach($navItems as $item)
+                <a href="{{ route($item['route']) }}"
+                   class="px-3.5 py-2.5 min-h-[44px] inline-flex items-center text-sm font-medium whitespace-nowrap rounded-[var(--radius-control)] transition-colors {{ $item['active'] ? 'text-[var(--color-ink)] font-semibold bg-[var(--color-paper-2)]' : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] hover:bg-[var(--color-paper-2)]/60' }}"
+                   @if($item['active']) aria-current="page" @endif>
+                    {{ $item['label'] }}
+                </a>
+            @endforeach
         </nav>
 
-        {{-- Desktop Action Tools (Theme Toggle, Kinetic CTA) --}}
+        {{-- Desktop Actions --}}
         <div class="hidden md:flex items-center gap-3">
-            {{-- Theme Toggle Button --}}
             <button id="theme-toggle-btn"
                     onclick="toggleTheme()"
                     type="button"
-                    class="p-2 rounded-full text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors focus:outline-none"
+                    class="theme-toggle-btn min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[var(--radius-control)] border border-[var(--color-rule)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] hover:border-[var(--color-rule-strong)] transition-colors"
                     aria-label="Toggle dark mode">
-                {{-- Sun Icon (shown in dark mode) --}}
-                <svg class="hidden dark:block w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-                {{-- Moon Icon (shown in light mode) --}}
-                <svg class="block dark:hidden w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                </svg>
+                <x-app-icon name="sun" class="hidden dark:block w-4 h-4" />
+                <x-app-icon name="moon" class="block dark:hidden w-4 h-4" />
             </button>
 
-            {{-- Kinetic CTA Button --}}
-            <a href="{{ route('contact') }}" class="rr-btn rr-btn-primary px-5 py-2 text-xs">
-                <span class="btn-wrap">
-                    <span class="text-1">Start a Project</span>
-                    <span class="text-2">Get in Touch</span>
-                </span>
+            <a href="{{ route('contact') }}" class="btn-editorial btn-editorial-primary">
+                Schedule Consultation
             </a>
         </div>
 
-        {{-- Mobile Hamburger & Actions --}}
+        {{-- Mobile Actions --}}
         <div class="flex items-center gap-2 md:hidden">
-            <button onclick="toggleTheme()" type="button" class="p-2 rounded-full text-slate-500 dark:text-slate-400" aria-label="Toggle dark mode">
-                <svg class="hidden dark:block w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-                <svg class="block dark:hidden w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                </svg>
+            <button onclick="toggleTheme()"
+                    type="button"
+                    class="theme-toggle-btn min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[var(--radius-control)] border border-[var(--color-rule)] text-[var(--color-ink)]"
+                    aria-label="Toggle dark mode">
+                <x-app-icon name="sun" class="hidden dark:block w-4 h-4" />
+                <x-app-icon name="moon" class="block dark:hidden w-4 h-4" />
             </button>
-            <button @click="isOpen = !isOpen" type="button" class="p-2 rounded-full text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10" aria-label="Toggle Menu">
-                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path x-show="!isOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                    <path x-show="isOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
+            <button @click="isOpen = !isOpen"
+                    type="button"
+                    :aria-expanded="isOpen ? 'true' : 'false'"
+                    aria-controls="mobile-nav-drawer"
+                    class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[var(--radius-control)] border border-[var(--color-rule)] text-[var(--color-ink)]"
+                    aria-label="Toggle Menu">
+                <x-app-icon name="menu" x-show="!isOpen" class="w-5 h-5" />
+                <x-app-icon name="close" x-show="isOpen" x-cloak class="w-5 h-5" />
             </button>
         </div>
 
-        {{-- Mobile Dropdown Drawer --}}
-        <div x-show="isOpen"
+        {{-- Mobile Focus-Trapped Navigation Drawer --}}
+        <div id="mobile-nav-drawer"
+             x-show="isOpen"
+             x-cloak
+             x-trap="isOpen"
              @click.away="isOpen = false"
-             x-transition:enter="transition ease-out duration-200"
-             x-transition:enter-start="opacity-0 -translate-y-4 scale-95"
-             x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-             x-transition:leave="transition ease-in duration-150"
-             x-transition:leave-start="opacity-100 translate-y-0 scale-100"
-             x-transition:leave-end="opacity-0 -translate-y-4 scale-95"
-             class="absolute top-16 left-0 w-full rounded-3xl bg-white/95 dark:bg-[#090D16]/95 backdrop-blur-2xl border border-slate-200/80 dark:border-white/10 p-6 shadow-2xl flex flex-col gap-3 md:hidden">
-            <a href="{{ route('home') }}" @click="isOpen = false" class="py-2 text-base font-medium text-slate-800 dark:text-slate-200 hover:text-[#00BFA5]">
-                Home
-            </a>
-            <a href="{{ route('services') }}" @click="isOpen = false" class="py-2 text-base font-medium text-slate-800 dark:text-slate-200 hover:text-[#00BFA5]">
-                Services
-            </a>
-            <a href="{{ route('case-studies') }}" @click="isOpen = false" class="py-2 text-base font-medium text-slate-800 dark:text-slate-200 hover:text-[#00BFA5]">
-                Case Studies
-            </a>
-            <a href="{{ route('about') }}" @click="isOpen = false" class="py-2 text-base font-medium text-slate-800 dark:text-slate-200 hover:text-[#00BFA5]">
-                About
-            </a>
-            <a href="{{ route('contact') }}" @click="isOpen = false" class="py-2 text-base font-medium text-slate-800 dark:text-slate-200 hover:text-[#00BFA5]">
-                Contact
-            </a>
-            <div class="pt-4 border-t border-slate-200 dark:border-white/10 flex items-center justify-end">
-                <a href="{{ route('contact') }}" class="rr-btn rr-btn-primary px-4 py-2 text-xs">
-                    <span class="btn-wrap">
-                        <span class="text-1">Start a Project</span>
-                        <span class="text-2">Get in Touch</span>
-                    </span>
-                </a>
-            </div>
+             x-transition:enter="transition ease-out duration-150"
+             x-transition:enter-start="opacity-0 -translate-y-2"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-100"
+             x-transition:leave-start="opacity-100 translate-y-0"
+             x-transition:leave-end="opacity-0 -translate-y-2"
+             class="fixed inset-x-0 top-16 z-50 border-b border-[var(--color-rule)] bg-[var(--color-paper)] px-4 py-5 shadow-lg md:hidden">
+            <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+                <a href="{{ route('home') }}" @click="isOpen = false" class="min-h-[44px] px-3 flex items-center text-base font-medium text-[var(--color-ink)] rounded-[var(--radius-control)] hover:bg-[var(--color-paper-2)]">Home</a>
+                <a href="{{ route('services') }}" @click="isOpen = false" class="min-h-[44px] px-3 flex items-center text-base font-medium text-[var(--color-ink)] rounded-[var(--radius-control)] hover:bg-[var(--color-paper-2)]">Services</a>
+                <a href="{{ route('case-studies') }}" @click="isOpen = false" class="min-h-[44px] px-3 flex items-center text-base font-medium text-[var(--color-ink)] rounded-[var(--radius-control)] hover:bg-[var(--color-paper-2)]">Case Studies</a>
+                <a href="{{ route('about') }}" @click="isOpen = false" class="min-h-[44px] px-3 flex items-center text-base font-medium text-[var(--color-ink)] rounded-[var(--radius-control)] hover:bg-[var(--color-paper-2)]">About</a>
+                <a href="{{ route('contact') }}" @click="isOpen = false" class="min-h-[44px] px-3 flex items-center text-base font-medium text-[var(--color-ink)] rounded-[var(--radius-control)] hover:bg-[var(--color-paper-2)]">Contact</a>
+                <div class="pt-4 mt-2 border-t border-[var(--color-rule)]">
+                    <a href="{{ route('contact') }}" @click="isOpen = false" class="btn-editorial btn-editorial-primary w-full">
+                        Schedule Consultation
+                    </a>
+                </div>
+            </nav>
         </div>
     </div>
 </header>
