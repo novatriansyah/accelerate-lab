@@ -5,39 +5,50 @@
 
 @section('content')
 
-<section class="pt-10 pb-12 md:pt-14 md:pb-16">
+<section class="pt-12 pb-12 md:pt-16 md:pb-14 border-b border-[var(--color-rule)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl">
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)]">
-                Architected for Scale, Built for Extreme Performance.
-            </h1>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <aside class="lg:col-span-3">
+                <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)]">
+                    Capabilities Directory
+                </p>
+                <p class="text-sm text-[var(--color-ink-muted)] mt-2.5 leading-relaxed">
+                    {{ $services->count() }} Production Tracks under {{ $studio['legal_name'] }}
+                </p>
+            </aside>
 
-            <p class="text-base sm:text-lg text-[var(--color-ink-muted)] leading-relaxed mt-5">
-                From integrated web platforms and resilient cloud infrastructures to responsive mobile solutions. Engineered for measurable business growth and 100% client ownership.
-            </p>
+            <div class="lg:col-span-9 lg:border-l lg:border-[var(--color-rule)] lg:pl-12">
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)] max-w-[22ch]">
+                    Architected for Scale, Built for Extreme Performance.
+                </h1>
 
-            <div class="mt-7 flex flex-wrap items-center gap-3">
-                <a href="{{ route('contact') }}" class="btn-editorial btn-editorial-primary">
-                    <span>Discuss Your Architecture</span>
-                    <x-app-icon name="arrow-right" class="w-4 h-4" />
-                </a>
+                <p class="text-base sm:text-lg text-[var(--color-ink-muted)] leading-relaxed mt-5 max-w-[60ch]">
+                    From integrated web platforms and resilient cloud infrastructures to responsive mobile solutions. Engineered for measurable business growth and 100% client ownership.
+                </p>
 
-                <a href="{{ $studio['whatsapp_url']('Halo Accelerate Lab, saya tertarik untuk mendiskusikan kebutuhan pengembangan teknologi untuk bisnis kami.') }}"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn-editorial btn-editorial-whatsapp">
-                    <x-app-icon name="whatsapp" class="w-4 h-4" />
-                    <span>Consult via WhatsApp</span>
-                </a>
+                <div class="mt-7 flex flex-wrap items-center gap-3">
+                    <a href="{{ route('contact') }}" class="btn-editorial btn-editorial-primary">
+                        <span>Discuss Your Architecture</span>
+                        <x-app-icon name="arrow-right" class="w-4 h-4" />
+                    </a>
+
+                    <a href="{{ $studio['whatsapp_url']('Halo Accelerate Lab, saya tertarik untuk mendiskusikan kebutuhan pengembangan teknologi untuk bisnis kami.') }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-editorial btn-editorial-whatsapp">
+                        <x-app-icon name="whatsapp" class="w-4 h-4" />
+                        <span>Consult via WhatsApp</span>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<section class="py-12 md:py-16 border-t border-[var(--color-rule)]"
+<section class="py-12 md:py-16"
          x-data="{ activeFilter: 'all' }">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
             <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter capabilities by track">
                 <button @click="activeFilter = 'all'"
                         type="button"
@@ -66,30 +77,26 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div id="services-specification-table" class="surface-panel overflow-hidden divide-y divide-[var(--color-rule)]">
             @forelse($services as $index => $service)
                 <article x-show="activeFilter === 'all' || activeFilter === '{{ $service->category }}'"
-                         class="surface-panel p-6 sm:p-8 flex flex-col justify-between transition-colors hover:border-[var(--color-rule-strong)]">
-                    <div>
-                        <div class="flex items-center justify-between gap-3 mb-5">
-                            <span class="font-mono text-xs font-semibold text-[var(--color-accent-text)] uppercase">
-                                {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }} &middot; {{ strtoupper($service->category ?? 'DEVELOPMENT') }}
-                            </span>
-                            <span class="font-mono text-xs text-[var(--color-ink-muted)]">
-                                100% Ownership
-                            </span>
-                        </div>
-
-                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[var(--color-ink)] mb-3">
+                         class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start transition-colors hover:bg-[var(--color-paper)]">
+                    <div class="lg:col-span-4">
+                        <h2 class="font-display text-2xl font-bold text-[var(--color-ink)]">
                             {{ $service->title }}
                         </h2>
+                        <p class="font-mono text-xs text-[var(--color-ink-muted)] uppercase mt-1.5">
+                            {{ $service->category ?? 'development' }} &middot; 100% Ownership
+                        </p>
+                    </div>
 
-                        <p class="text-sm sm:text-base text-[var(--color-ink-muted)] leading-relaxed mb-6">
+                    <div class="lg:col-span-5">
+                        <p class="text-sm sm:text-base text-[var(--color-ink-muted)] leading-relaxed max-w-[60ch]">
                             {{ $service->short_description }}
                         </p>
 
                         @if(!empty($service->benefits) && is_array($service->benefits))
-                            <ul class="space-y-2.5 mb-6 pt-5 border-t border-[var(--color-rule)]">
+                            <ul class="mt-4 pt-4 border-t border-[var(--color-rule)] space-y-2">
                                 @foreach(array_slice($service->benefits, 0, 3) as $benefit)
                                     @php
                                         $benefitText = is_array($benefit) ? ($benefit['benefit'] ?? '') : $benefit;
@@ -105,7 +112,7 @@
                         @endif
 
                         @if(!empty($service->technologies) && is_array($service->technologies))
-                            <div class="flex flex-wrap gap-2 mb-6">
+                            <div class="flex flex-wrap gap-2 mt-4">
                                 @foreach(array_slice($service->technologies, 0, 4) as $tech)
                                     @php
                                         $techName = is_array($tech) ? ($tech['name'] ?? '') : $tech;
@@ -120,18 +127,18 @@
                         @endif
                     </div>
 
-                    <div class="pt-5 border-t border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-4">
-                        <span class="text-xs font-mono text-[var(--color-ink-muted)]">
-                            Bilateral NDA Ready
-                        </span>
-                        <a href="{{ route('service', $service->slug) }}" class="btn-editorial btn-editorial-primary">
+                    <div class="lg:col-span-3 flex flex-col lg:items-end justify-between gap-3">
+                        <a href="{{ route('service', $service->slug) }}" class="btn-editorial btn-editorial-primary w-full lg:w-auto">
                             <span>View Blueprint</span>
                             <x-app-icon name="arrow-right" class="w-4 h-4" />
                         </a>
+                        <span class="text-xs font-mono text-[var(--color-ink-muted)]">
+                            Bilateral NDA Ready
+                        </span>
                     </div>
                 </article>
             @empty
-                <div class="col-span-full">
+                <div class="p-6">
                     <x-empty-state title="No Services Listed" description="Service specifications are being updated." />
                 </div>
             @endforelse
@@ -141,32 +148,32 @@
 
 <section class="py-16 md:py-20 border-t border-[var(--color-rule)] bg-[var(--color-paper-2)]/50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-12">
+        <div class="max-w-2xl mb-10">
             <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">
                 How We Engineer &amp; Deliver Systems
             </h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <article class="surface-panel p-6">
+        <div class="surface-panel overflow-hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 lg:divide-x divide-[var(--color-rule)]">
+            <article class="p-6 sm:p-7">
                 <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-2">Technical Discovery</h3>
                 <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                     Auditing current workflows, defining availability targets, scoping constraints, and drafting the system blueprint.
                 </p>
             </article>
-            <article class="surface-panel p-6">
+            <article class="p-6 sm:p-7">
                 <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-2">System Architecture</h3>
                 <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                     Database normalization, API contracts, high-availability infrastructure topology, and clear security boundaries.
                 </p>
             </article>
-            <article class="surface-panel p-6">
+            <article class="p-6 sm:p-7">
                 <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-2">Test-Driven Sprints</h3>
                 <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                     Strict TDD implementation with automated verification gates running on every branch commit before review.
                 </p>
             </article>
-            <article class="surface-panel p-6">
+            <article class="p-6 sm:p-7">
                 <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-2">Zero-Downtime Rollout</h3>
                 <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                     Safe production rollout checklists, structured handoff training, and observable health telemetry.
