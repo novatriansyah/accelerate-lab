@@ -41,11 +41,11 @@ class MonolithicDesignEngineTest extends TestCase
     {
         $response = $this->get('/');
         $response->assertStatus(200);
-        
-        $response->assertSee('rr-btn');
-        $response->assertSee('btn-wrap');
-        $response->assertSee('text-1');
-        $response->assertSee('text-2');
+
+        $response->assertSee('btn-editorial');
+        $response->assertSee('btn-editorial-primary');
+        $response->assertDontSee('btn-wrap', false);
+        $response->assertDontSee('class="text-2"', false);
     }
 
     public function test_homepage_renders_dynamic_cms_data_into_70_30_bento_cards(): void
