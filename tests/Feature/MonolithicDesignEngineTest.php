@@ -140,14 +140,14 @@ class MonolithicDesignEngineTest extends TestCase
         $overviewResponse->assertStatus(200);
         $overviewResponse->assertSee('Cloud Architecture');
         $overviewResponse->assertSee('Cybersecurity Strategy');
-        $overviewResponse->assertSee('rr-btn');
+        $overviewResponse->assertSee('btn-editorial');
 
         // 2. Test Custom Dedicated Page
         $customResponse = $this->get('/services/cloud-architecture');
         $customResponse->assertStatus(200);
         $customResponse->assertSee('Cloud Architecture');
         $customResponse->assertSee('Disruption-Free Releases');
-        $customResponse->assertSee('rr-btn');
+        $customResponse->assertSee('btn-editorial');
 
         // 3. Test Generic Service Page
         $genericResponse = $this->get('/services/cybersecurity-strategy');
@@ -179,7 +179,7 @@ class MonolithicDesignEngineTest extends TestCase
         $listResponse->assertStatus(200);
         $listResponse->assertSee('Autonomous Logistics Dispatcher');
         $listResponse->assertSee('PT LOGISTIK GLOBAL');
-        $listResponse->assertSee('rr-btn');
+        $listResponse->assertSee('btn-editorial');
 
         // 2. Detail
         $detailResponse = $this->get('/case-studies/autonomous-logistics-dispatcher');

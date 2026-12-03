@@ -1,7 +1,7 @@
 @extends('frontend.components.layout', [
     'title' => $title ?? ($project->title . ' - Case Study | Accelerate Lab'),
     'description' => $description ?? ($project->description ?? 'Case study by Accelerate Lab.'),
-    'ogImage' => !empty($ogImage) ? $ogImage : ($project->image_path ? url(\Illuminate\Support\Facades\Storage::url($project->image_path)) : asset('images/og-cover.png')),
+    'ogImage' => !empty($ogImage) ? $ogImage : \App\Support\MediaUrl::resolve($project->image_path, 'images/og-cover.png'),
 ])
 
 @push('schema')
@@ -16,7 +16,7 @@
         "{{ '@' }}type": "Organization",
         "name": "Accelerate Lab"
     },
-    "customer": {!! json_encode($project->client ?? 'Confidential Enterprise Client') !!}
+    "customer": {!! json_encode($project->client ?? 'Confidential Client') !!}
 }
 </script>
 <script type="application/ld+json">
@@ -47,136 +47,152 @@
 </script>
 @endpush
 
+@php
+    $projectImg = \App\Support\MediaUrl::resolve($project->image_path);
+@endphp
+
 @section('content')
 
-{{-- ========================================================================
-     PROJECT CASE STUDY HERO (Accelerate Studio Header)
-     ======================================================================== --}}
-<section class="relative pt-6 pb-16 md:pt-12 md:pb-20 overflow-hidden">
+<section class="pt-10 pb-12 md:pt-14 md:pb-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {{-- Breadcrumbs --}}
-        <div class="flex items-center gap-2 text-xs font-mono text-slate-400 mb-6">
-            <a href="{{ route('home') }}" class="hover:text-[#00BFA5]">HOME</a>
-            <span>/</span>
-            <a href="{{ route('case-studies') }}" class="hover:text-[#00BFA5]">CASE STUDIES</a>
-            <span>/</span>
-            <span class="text-[#00BFA5] uppercase">{{ $project->slug }}</span>
-        </div>
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--color-ink-muted)] mb-6">
+            <a href="{{ route('home') }}" class="min-h-[44px] inline-flex items-center hover:text-[var(--color-accent-text)] transition-colors">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ route('case-studies') }}" class="min-h-[44px] inline-flex items-center hover:text-[var(--color-accent-text)] transition-colors">Case Studies</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-[var(--color-accent-text)]" aria-current="page">{{ $project->title }}</span>
+        </nav>
 
-        <div class="max-w-4xl fade-anim" data-direction="bottom">
-            <div class="flex flex-wrap items-center gap-2 mb-4">
-                @if(!empty($project->client))
-                    <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#00BFA5]/15 text-[#00BFA5] border border-[#00BFA5]/30">
+        <div class="max-w-4xl">
+            <div class="flex flex-wrap items-center gap-3 text-xs font-mono mb-3">
+                <span class="text-[var(--color-accent-text)] uppercase tracking-wider">
+                    {{ $project->industry ?? 'Digital System' }}
+                </span>
+                @if($project->client)
+                    <span class="text-[var(--color-ink-muted)]" aria-hidden="true">&middot;</span>
+                    <span class="text-[var(--color-ink-muted)]">
                         {{ $project->client }}
                     </span>
                 @endif
-                @if(!empty($project->industry))
-                    <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300">
-                        {{ $project->industry }}
-                    </span>
-                @endif
             </div>
 
-            <h1 class="font-instrumentsans text-4xl sm:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-6">
+            <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)]">
                 {{ $project->title }}
             </h1>
-
-            <p class="text-slate-600 dark:text-slate-400 text-lg sm:text-xl leading-relaxed mb-8 max-w-3xl">
-                {{ $project->description }}
-            </p>
         </div>
 
-        {{-- Main Project Cover Image Container --}}
-        <div class="mt-8 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-white/10 shadow-2xl bg-slate-950 h-80 sm:h-[480px] relative fade-anim" data-direction="bottom">
-            @if(!empty($project->image_path))
-                <img src="{{ asset('storage/' . $project->image_path) }}"
-                     alt="{{ $project->title }}"
+        @if($projectImg)
+            <div class="mt-8 surface-panel overflow-hidden aspect-[16/9] max-h-[520px]">
+                <img src="{{ $projectImg }}"
+                     alt="{{ $project->title }} - {{ $project->client }}"
                      class="w-full h-full object-cover">
-            @else
-                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-900 to-slate-950 text-slate-500 font-mono text-base">
-                    [Accelerate Lab Production Blueprint: {{ $project->title }}]
-                </div>
-            @endif
-        </div>
+            </div>
+        @endif
     </div>
 </section>
 
-{{-- ========================================================================
-     CHALLENGE VS SOLUTION & STATS (Accelerate Impact Cards)
-     ======================================================================== --}}
-<section class="py-16 border-t border-slate-200/80 dark:border-white/5 relative">
+<section class="py-12 md:py-16 border-t border-[var(--color-rule)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {{-- Measurable Impact Stats --}}
-        @php
-            $displayStats = !empty($project->stats) && is_array($project->stats) ? $project->stats : [
-                ['value' => '99.9%', 'label' => 'System Reliability & Uptime SLA'],
-                ['value' => '4.2x', 'label' => 'Throughput Scalability Multiplier'],
-                ['value' => '<120ms', 'label' => 'Global Real-time Latency SLA'],
-            ];
-        @endphp
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-16">
-            @foreach($displayStats as $stat)
-                <div class="bento-card p-6 sm:p-8 bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/10 text-center fade-anim" data-direction="bottom">
-                    <span class="font-instrumentsans text-3xl sm:text-4xl font-bold text-[#00BFA5] block mb-1 t-counter">
-                        {{ $stat['value'] ?? '' }}
-                    </span>
-                    <span class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium">
-                        {{ $stat['label'] ?? '' }}
-                    </span>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div class="lg:col-span-8 space-y-10">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-[var(--color-ink)] mb-4">
+                        Project Overview &amp; Context
+                    </h2>
+                    <div class="prose prose-slate dark:prose-invert max-w-none text-[var(--color-ink-muted)] leading-relaxed">
+                        {!! $project->description !!}
+                    </div>
                 </div>
-            @endforeach
+
+                @if(!empty($project->challenge))
+                    <div class="pt-8 border-t border-[var(--color-rule)]">
+                        <h2 class="font-display text-2xl font-bold text-[var(--color-ink)] mb-4">
+                            Business &amp; Technical Challenge
+                        </h2>
+                        <div class="prose prose-slate dark:prose-invert max-w-none text-[var(--color-ink-muted)] leading-relaxed">
+                            {!! $project->challenge !!}
+                        </div>
+                    </div>
+                @endif
+
+                @if(!empty($project->solution))
+                    <div class="pt-8 border-t border-[var(--color-rule)]">
+                        <h2 class="font-display text-2xl font-bold text-[var(--color-ink)] mb-4">
+                            Engineering Solution
+                        </h2>
+                        <div class="prose prose-slate dark:prose-invert max-w-none text-[var(--color-ink-muted)] leading-relaxed">
+                            {!! $project->solution !!}
+                        </div>
+                    </div>
+                @endif
+            </div>
+
+            <aside class="lg:col-span-4 space-y-6">
+                @if(!empty($project->stats) && is_array($project->stats))
+                    <div class="surface-panel p-6">
+                        <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--color-ink-muted)] mb-5">
+                            Measured Outcomes
+                        </h2>
+                        <dl class="space-y-4 divide-y divide-[var(--color-rule)]">
+                            @foreach($project->stats as $stat)
+                                <div class="pt-4 first:pt-0">
+                                    <dt class="font-display text-2xl font-bold text-[var(--color-ink)] tabular-nums">
+                                        {{ $stat['value'] ?? '' }}
+                                    </dt>
+                                    <dd class="text-sm text-[var(--color-ink-muted)] mt-0.5">
+                                        {{ $stat['label'] ?? '' }}
+                                    </dd>
+                                </div>
+                            @endforeach
+                        </dl>
+                    </div>
+                @endif
+
+                @if(!empty($project->technology_tags) && is_array($project->technology_tags))
+                    <div class="surface-panel p-6">
+                        <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--color-ink-muted)] mb-4">
+                            Architecture &amp; Capabilities
+                        </h2>
+                        <div class="flex flex-wrap gap-2">
+                            @foreach($project->technology_tags as $tag)
+                                <span class="px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-mono bg-[var(--color-paper-2)] text-[var(--color-ink)] border border-[var(--color-rule)]">
+                                    {{ $tag }}
+                                </span>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+
+                <div class="surface-well p-6">
+                    <h2 class="font-display text-lg font-bold text-[var(--color-ink)]">
+                        Build a Similar System
+                    </h2>
+                    <p class="text-sm text-[var(--color-ink-muted)] mt-2 leading-relaxed">
+                        Discuss your operational requirements directly with our engineering team.
+                    </p>
+                    <div class="mt-5 flex flex-col gap-3">
+                        <a href="{{ route('contact') }}" class="btn-editorial btn-editorial-primary w-full">
+                            <span>Schedule Consultation</span>
+                        </a>
+                        <a href="{{ $studio['whatsapp_url']('Hello Accelerate Lab! I saw the ' . $project->title . ' case study and would like to discuss a project.') }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-editorial btn-editorial-whatsapp w-full">
+                            <x-app-icon name="whatsapp" class="w-4 h-4" />
+                            <span>Chat on WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </aside>
         </div>
 
-        {{-- Challenge vs Solution Comparison Grid --}}
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
-            {{-- Challenge Card --}}
-            <div class="bento-card p-8 sm:p-10 bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/10 shadow-lg fade-anim" data-direction="left">
-                <span class="text-xs font-mono font-semibold uppercase text-red-500 dark:text-red-400 tracking-wider">
-                    01 // THE BUSINESS CHALLENGE
-                </span>
-                <h3 class="font-instrumentsans text-2xl font-bold text-slate-900 dark:text-white mt-2 mb-4">
-                    Tantangan Bisnis & Kendala Sistem
-                </h3>
-                <div class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed prose dark:prose-invert max-w-none">
-                    {!! $project->challenge !!}
-                </div>
-            </div>
-
-            {{-- Solution Card --}}
-            <div class="bento-card p-8 sm:p-10 bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/10 shadow-lg fade-anim" data-direction="right">
-                <span class="text-xs font-mono font-semibold uppercase text-[#00BFA5] tracking-wider">
-                    02 // STRATEGIC SOLUTION
-                </span>
-                <h3 class="font-instrumentsans text-2xl font-bold text-slate-900 dark:text-white mt-2 mb-4">
-                    Solusi Terintegrasi & Rekayasa Skalabel
-                </h3>
-                <div class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed prose dark:prose-invert max-w-none">
-                    {!! $project->solution !!}
-                </div>
-            </div>
-        </div>
-
-        {{-- Capabilities & Methodologies --}}
-        @if(!empty($project->technology_tags) && is_array($project->technology_tags))
-            <div class="p-8 bento-card bg-slate-100/60 dark:bg-slate-900/40 border border-slate-200/80 dark:border-white/10 mb-16 fade-anim" data-direction="bottom">
-                <span class="text-xs font-mono font-semibold uppercase text-slate-400 block mb-4">Capabilities & Methodologies</span>
-                <div class="flex flex-wrap gap-2.5">
-                    @foreach($project->technology_tags as $tag)
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 shadow-sm">
-                            {{ $tag }}
-                        </span>
-                    @endforeach
-                </div>
-            </div>
-        @endif
-
-        {{-- Return CTA --}}
-        <div class="text-center pt-8 border-t border-slate-200/80 dark:border-white/5">
-            <a href="{{ route('case-studies') }}" class="rr-btn rr-btn-primary px-8 py-3.5 text-sm font-semibold">
-                <span class="btn-wrap">
-                    <span class="text-1">← Back to All Case Studies</span>
-                    <span class="text-2">Explore More Client Results</span>
-                </span>
+        <div class="mt-12 pt-8 border-t border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-4">
+            <a href="{{ route('case-studies') }}" class="btn-editorial btn-editorial-outline">
+                <span>&larr; All Case Studies</span>
+            </a>
+            <a href="{{ route('contact') }}" class="btn-editorial btn-editorial-primary">
+                <span>Start a Similar Project</span>
+                <x-app-icon name="arrow-right" class="w-4 h-4" />
             </a>
         </div>
     </div>

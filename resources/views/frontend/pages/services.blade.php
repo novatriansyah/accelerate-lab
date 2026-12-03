@@ -1,171 +1,188 @@
 @extends('frontend.components.layout', [
-    'title' => $title ?? 'Capabilities & Technical Services - Accelerate Lab',
-    'description' => $description ?? 'Explore Accelerate Lab\'s software engineering, cloud architecture, and product design capabilities.'
+    'title' => $title ?? 'Our Services - Custom Software, Cloud & Design | Accelerate Lab',
+    'description' => $description ?? 'From product strategy and UI/UX design to custom web and mobile development, cloud architecture, and system integrations. Explore how Accelerate Lab engineers digital solutions.'
 ])
 
 @section('content')
 
-{{-- ========================================================================
-     SERVICES HERO (Accelerate Studio Header)
-     ======================================================================== --}}
-<section class="relative pt-6 pb-16 md:pt-12 md:pb-20 overflow-hidden">
+<section class="pt-10 pb-12 md:pt-14 md:pb-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl fade-anim" data-direction="bottom">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium tracking-wide uppercase bg-[#00BFA5]/10 text-[#00BFA5] border border-[#00BFA5]/25 shadow-sm mb-6">
-                <span>✦ CAPABILITIES &amp; SPECIALIZATIONS</span>
-            </div>
+        <div class="max-w-3xl">
+            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
+                Capabilities &amp; Specializations
+            </p>
 
-            <h1 class="font-instrumentsans text-4xl sm:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-6">
-                Architected for Scale,
-                <span class="bg-gradient-to-r from-[#00BFA5] via-[#00D5B5] to-[#00E5C0] bg-clip-text text-transparent">
-                    Built for Extreme Performance.
-                </span>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)] mt-3">
+                Architected for Scale, Built for Extreme Performance.
             </h1>
 
-            <p class="text-slate-600 dark:text-slate-400 text-lg leading-relaxed mb-8">
-                From integrated enterprise web platforms and resilient cloud infrastructures to high-concurrency mobile solutions. Engineered for measurable business growth.
+            <p class="text-base sm:text-lg text-[var(--color-ink-muted)] leading-relaxed mt-5">
+                From integrated web platforms and resilient cloud infrastructures to responsive mobile solutions. Engineered for measurable business growth and 100% client ownership.
             </p>
+
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+                <a href="{{ route('contact') }}" class="btn-editorial btn-editorial-primary">
+                    <span>Discuss Your Architecture</span>
+                    <x-app-icon name="arrow-right" class="w-4 h-4" />
+                </a>
+
+                <a href="{{ $studio['whatsapp_url']('Halo Accelerate Lab, saya tertarik untuk mendiskusikan kebutuhan pengembangan teknologi untuk bisnis kami.') }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn-editorial btn-editorial-whatsapp">
+                    <x-app-icon name="whatsapp" class="w-4 h-4" />
+                    <span>Consult via WhatsApp</span>
+                </a>
+            </div>
         </div>
     </div>
 </section>
 
-{{-- ========================================================================
-     INTERACTIVE SERVICES MATRIX (Accelerate Services Matrix)
-     ======================================================================== --}}
-<section class="py-12 border-t border-slate-200/80 dark:border-white/5 relative"
+<section class="py-12 md:py-16 border-t border-[var(--color-rule)]"
          x-data="{ activeFilter: 'all' }">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {{-- Filter Bar --}}
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-12 fade-anim" data-direction="bottom">
-            <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter capabilities by track">
                 <button @click="activeFilter = 'all'"
                         type="button"
-                        class="px-5 py-2 rounded-full text-xs font-semibold transition-all"
-                        :class="activeFilter === 'all' ? 'bg-[#00BFA5] text-[#090D16] shadow-md shadow-[#00BFA5]/20' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/10'">
+                        class="min-h-[44px] px-5 py-2 rounded-[var(--radius-control)] text-sm font-semibold transition-colors"
+                        :aria-pressed="activeFilter === 'all' ? 'true' : 'false'"
+                        :class="activeFilter === 'all' ? 'bg-[var(--color-accent)] text-white dark:text-[#080C0B]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)]'">
                     All Capabilities
                 </button>
                 <button @click="activeFilter = 'development'"
                         type="button"
-                        class="px-5 py-2 rounded-full text-xs font-semibold transition-all"
-                        :class="activeFilter === 'development' ? 'bg-[#00BFA5] text-[#090D16] shadow-md shadow-[#00BFA5]/20' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/10'">
+                        class="min-h-[44px] px-5 py-2 rounded-[var(--radius-control)] text-sm font-semibold transition-colors"
+                        :aria-pressed="activeFilter === 'development' ? 'true' : 'false'"
+                        :class="activeFilter === 'development' ? 'bg-[var(--color-accent)] text-white dark:text-[#080C0B]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)]'">
                     Custom Development
                 </button>
                 <button @click="activeFilter = 'strategy'"
                         type="button"
-                        class="px-5 py-2 rounded-full text-xs font-semibold transition-all"
-                        :class="activeFilter === 'strategy' ? 'bg-[#00BFA5] text-[#090D16] shadow-md shadow-[#00BFA5]/20' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/10'">
-                    Product Strategy & Design
+                        class="min-h-[44px] px-5 py-2 rounded-[var(--radius-control)] text-sm font-semibold transition-colors"
+                        :aria-pressed="activeFilter === 'strategy' ? 'true' : 'false'"
+                        :class="activeFilter === 'strategy' ? 'bg-[var(--color-accent)] text-white dark:text-[#080C0B]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)]'">
+                    Product Strategy &amp; Design
                 </button>
             </div>
-            <span class="text-xs font-mono text-slate-400">Total: {{ $services->count() }} Production Tracks</span>
+            <p class="text-xs font-mono text-[var(--color-ink-muted)]">
+                {{ $services->count() }} Production Tracks
+            </p>
         </div>
 
-        {{-- Services Cards Grid --}}
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            @foreach($services as $index => $service)
-                <div x-show="activeFilter === 'all' || activeFilter === '{{ $service->category }}'"
-                     x-transition
-                     class="bento-card relative flex flex-col justify-between p-8 sm:p-10 bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-xl fade-anim" data-direction="bottom">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            @forelse($services as $index => $service)
+                <article x-show="activeFilter === 'all' || activeFilter === '{{ $service->category }}'"
+                         class="surface-panel p-6 sm:p-8 flex flex-col justify-between transition-colors hover:border-[var(--color-rule-strong)]">
                     <div>
-                        <div class="flex items-center justify-between mb-6">
-                            <span class="font-mono text-xs font-bold text-[#00BFA5]">
-                                0{{ $index + 1 }} // {{ strtoupper($service->category ?? 'DEVELOPMENT') }}
+                        <div class="flex items-center justify-between gap-3 mb-5">
+                            <span class="font-mono text-xs font-semibold text-[var(--color-accent-text)] uppercase">
+                                {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }} &middot; {{ strtoupper($service->category ?? 'DEVELOPMENT') }}
                             </span>
-                            <span class="px-2.5 py-1 rounded text-[10px] font-mono font-semibold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300">
-                                ENTERPRISE GRADE
+                            <span class="font-mono text-xs text-[var(--color-ink-muted)]">
+                                100% Ownership
                             </span>
                         </div>
 
-                        <h3 class="font-instrumentsans text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[var(--color-ink)] mb-3">
                             {{ $service->title }}
-                        </h3>
+                        </h2>
 
-                        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
+                        <p class="text-sm sm:text-base text-[var(--color-ink-muted)] leading-relaxed mb-6">
                             {{ $service->short_description }}
                         </p>
 
-                        {{-- Checklist Benefits --}}
                         @if(!empty($service->benefits) && is_array($service->benefits))
-                            <div class="space-y-2 mb-6 pt-4 border-t border-slate-100 dark:border-white/5">
+                            <ul class="space-y-2.5 mb-6 pt-5 border-t border-[var(--color-rule)]">
                                 @foreach(array_slice($service->benefits, 0, 3) as $benefit)
-                                    <div class="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
-                                        <span class="text-[#00BFA5]">✓</span>
-                                        <span>{{ is_array($benefit) ? ($benefit['benefit'] ?? '') : $benefit }}</span>
-                                    </div>
+                                    @php
+                                        $benefitText = is_array($benefit) ? ($benefit['benefit'] ?? '') : $benefit;
+                                    @endphp
+                                    @if(!empty($benefitText))
+                                        <li class="flex items-start gap-2.5 text-sm text-[var(--color-ink)]">
+                                            <x-app-icon name="check" class="w-4 h-4 text-[var(--color-accent-text)] shrink-0 mt-0.5" />
+                                            <span>{{ $benefitText }}</span>
+                                        </li>
+                                    @endif
                                 @endforeach
-                            </div>
+                            </ul>
                         @endif
 
-                        {{-- Technologies Chips --}}
                         @if(!empty($service->technologies) && is_array($service->technologies))
                             <div class="flex flex-wrap gap-2 mb-6">
                                 @foreach(array_slice($service->technologies, 0, 4) as $tech)
-                                    <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/5">
-                                        {{ is_array($tech) ? ($tech['name'] ?? '') : $tech }}
-                                    </span>
+                                    @php
+                                        $techName = is_array($tech) ? ($tech['name'] ?? '') : $tech;
+                                    @endphp
+                                    @if(!empty($techName))
+                                        <span class="px-2.5 py-1 rounded-[var(--radius-control)] text-xs font-mono bg-[var(--color-paper-2)] text-[var(--color-ink-muted)] border border-[var(--color-rule)]">
+                                            {{ $techName }}
+                                        </span>
+                                    @endif
                                 @endforeach
                             </div>
                         @endif
                     </div>
 
-                    <div class="pt-6 border-t border-slate-100 dark:border-white/5 flex items-center justify-between">
-                        <span class="text-xs font-mono text-slate-400">NDA Ready · 100% Client Code Ownership</span>
-                        <a href="{{ route('service', $service->slug) }}" class="rr-btn rr-btn-primary px-5 py-2.5 text-xs font-semibold">
-                            <span class="btn-wrap">
-                                <span class="text-1">View Blueprint</span>
-                                <span class="text-2">Explore Service</span>
-                            </span>
+                    <div class="pt-5 border-t border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-4">
+                        <span class="text-xs font-mono text-[var(--color-ink-muted)]">
+                            Bilateral NDA Ready
+                        </span>
+                        <a href="{{ route('service', $service->slug) }}" class="btn-editorial btn-editorial-primary">
+                            <span>View Blueprint</span>
+                            <x-app-icon name="arrow-right" class="w-4 h-4" />
                         </a>
                     </div>
+                </article>
+            @empty
+                <div class="col-span-full">
+                    <x-empty-state title="No Services Listed" description="Service specifications are being updated." />
                 </div>
-            @endforeach
+            @endforelse
         </div>
     </div>
 </section>
 
-{{-- ========================================================================
-     PROCESS STEPPER (Accelerate Architecture Methodology)
-     ======================================================================== --}}
-<section class="py-20 border-t border-slate-200/80 dark:border-white/5 bg-slate-100/40 dark:bg-slate-950/40 relative">
+<section class="py-16 md:py-20 border-t border-[var(--color-rule)] bg-[var(--color-paper-2)]/50 motion-reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-16 fade-anim" data-direction="bottom">
-            <span class="text-xs font-mono font-semibold tracking-wider text-[#00BFA5] uppercase">
-                ENGINEERING METHODOLOGY
-            </span>
-            <h2 class="font-instrumentsans text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">
+        <div class="max-w-2xl mb-12">
+            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
+                Engineering Methodology
+            </p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)] mt-2">
                 How We Engineer &amp; Deliver Systems
             </h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 fade-anim" data-direction="bottom">
-            <div class="bento-card p-6 bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/10">
-                <span class="font-mono text-2xl font-bold text-[#00BFA5]">01</span>
-                <h3 class="font-instrumentsans text-lg font-bold text-slate-900 dark:text-white mt-2 mb-2">Technical Discovery</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Auditing current infrastructure, defining SLA targets, scoping architectural constraints, and drafting the system blueprint.
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <article class="surface-panel p-6">
+                <span class="font-mono text-xl font-bold text-[var(--color-accent-text)]">01</span>
+                <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mt-3 mb-2">Technical Discovery</h3>
+                <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
+                    Auditing current workflows, defining availability targets, scoping constraints, and drafting the system blueprint.
                 </p>
-            </div>
-            <div class="bento-card p-6 bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/10">
-                <span class="font-mono text-2xl font-bold text-[#00BFA5]">02</span>
-                <h3 class="font-instrumentsans text-lg font-bold text-slate-900 dark:text-white mt-2 mb-2">System Architecture</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Database ERD normalization, API contracts, high-availability cloud topology, and strict security threat modeling.
+            </article>
+            <article class="surface-panel p-6">
+                <span class="font-mono text-xl font-bold text-[var(--color-accent-text)]">02</span>
+                <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mt-3 mb-2">System Architecture</h3>
+                <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
+                    Database normalization, API contracts, high-availability infrastructure topology, and clear security boundaries.
                 </p>
-            </div>
-            <div class="bento-card p-6 bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/10">
-                <span class="font-mono text-2xl font-bold text-[#00BFA5]">03</span>
-                <h3 class="font-instrumentsans text-lg font-bold text-slate-900 dark:text-white mt-2 mb-2">Test-Driven Sprints</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Strict TDD code development with automated CI/CD unit and integration test gates on every single branch commit.
+            </article>
+            <article class="surface-panel p-6">
+                <span class="font-mono text-xl font-bold text-[var(--color-accent-text)]">03</span>
+                <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mt-3 mb-2">Test-Driven Sprints</h3>
+                <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
+                    Strict TDD implementation with automated verification gates running on every branch commit before review.
                 </p>
-            </div>
-            <div class="bento-card p-6 bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/10">
-                <span class="font-mono text-2xl font-bold text-[#00BFA5]">04</span>
-                <h3 class="font-instrumentsans text-lg font-bold text-slate-900 dark:text-white mt-2 mb-2">Zero-Downtime Rollout</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Blue/green container deployments, real-time APM telemetry, and 24/7 automated monitoring health checks.
+            </article>
+            <article class="surface-panel p-6">
+                <span class="font-mono text-xl font-bold text-[var(--color-accent-text)]">04</span>
+                <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mt-3 mb-2">Zero-Downtime Rollout</h3>
+                <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
+                    Safe production rollout checklists, structured handoff training, and observable health telemetry.
                 </p>
-            </div>
+            </article>
         </div>
     </div>
 </section>
