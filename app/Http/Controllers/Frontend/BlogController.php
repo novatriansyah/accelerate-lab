@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Article;
+use App\Support\MediaUrl;
 use Illuminate\Http\Request;
 
 class BlogController extends Controller
@@ -48,7 +49,7 @@ class BlogController extends Controller
             'title' => $article->title . ' - Accelerate Lab',
             'description' => \Illuminate\Support\Str::limit(strip_tags($article->content), 160),
             'ogType' => 'article',
-            'ogImage' => $article->image_path ? url(\Illuminate\Support\Facades\Storage::url($article->image_path)) : null,
+            'ogImage' => MediaUrl::resolve($article->image_path, 'images/og-cover.png'),
             'article' => $article,
         ]);
     }

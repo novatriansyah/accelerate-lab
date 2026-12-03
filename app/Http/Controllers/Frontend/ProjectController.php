@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Project;
+use App\Support\MediaUrl;
 use Illuminate\Http\Request;
 
 class ProjectController extends Controller
@@ -43,7 +44,7 @@ class ProjectController extends Controller
         return view('frontend.pages.project', [
             'title' => $project->title . ' - Case Study | Accelerate Lab',
             'description' => $project->description ?? \Illuminate\Support\Str::limit(strip_tags($project->challenge), 160),
-            'ogImage' => $project->image_path ? url(\Illuminate\Support\Facades\Storage::url($project->image_path)) : null,
+            'ogImage' => MediaUrl::resolve($project->image_path, 'images/og-cover.png'),
             'project' => $project,
         ]);
     }

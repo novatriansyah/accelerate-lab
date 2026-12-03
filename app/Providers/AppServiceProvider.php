@@ -39,6 +39,7 @@ class AppServiceProvider extends ServiceProvider
                     return \App\Models\SiteSetting::where('is_display', true)->pluck('value', 'key');
                 });
                 $view->with('settings', $settings);
+                $view->with('studio', \App\Support\StudioContext::fromSettings($settings));
 
                 $globalServices = Cache::remember('global_services', 300, function () {
                     if (!\Illuminate\Support\Facades\Schema::hasTable('services')) {

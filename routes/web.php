@@ -42,6 +42,10 @@ Route::get('/robots.txt', [\App\Http\Controllers\Frontend\RobotsController::clas
 
 // Fallback route to serve storage files without symlinks (secured against path traversal)
 Route::get('/storage/{path}', function (string $path) {
+    if (str_contains($path, '..')) {
+        abort(403);
+    }
+
     $basePath = storage_path('app/public');
     $realBasePath = realpath($basePath);
 
@@ -49,14 +53,19 @@ Route::get('/storage/{path}', function (string $path) {
         abort(404);
     }
 
-    $filePath = $basePath . '/' . $path;
+    $normalizedPath = str_replace(['/', '\\'], DIRECTORY_SEPARATOR, ltrim($path, '/\\'));
+    $filePath = $realBasePath . DIRECTORY_SEPARATOR . $normalizedPath;
     $realPath = realpath($filePath);
 
-    if ($realPath === false || !str_starts_with($realPath, $realBasePath)) {
+    if ($realPath === false) {
+        abort(404);
+    }
+
+    if (!str_starts_with($realPath, $realBasePath . DIRECTORY_SEPARATOR)) {
         abort(403);
     }
 
-    if (!file_exists($realPath)) {
+    if (!is_file($realPath)) {
         abort(404);
     }
 
