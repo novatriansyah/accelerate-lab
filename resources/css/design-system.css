@@ -84,18 +84,6 @@
   color: var(--color-whatsapp-ink);
 }
 
-/* Dark surface context compatibility for explicit light-ink outlines */
-.text-white.rr-btn-border,
-.text-white.rr-btn-outline {
-  color: var(--color-ink);
-}
-
-.rr-btn-primary.text-white {
-  background-color: var(--color-whatsapp);
-  border-color: var(--color-whatsapp);
-  color: var(--color-whatsapp-ink);
-}
-
 /* --------------------------------------------------------------------------
    Editorial Surface Helpers (Single containment layer, hairline rules)
    -------------------------------------------------------------------------- */

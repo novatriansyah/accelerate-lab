@@ -229,7 +229,7 @@ class MonolithicDesignEngineTest extends TestCase
         $aboutResponse->assertSee('Accelerate Lab Founded');
         $aboutResponse->assertSee('Extreme Engineering Rigor');
         $aboutResponse->assertSee('15+');
-        $aboutResponse->assertSee('rr-btn');
+        $aboutResponse->assertSee('btn-editorial');
 
         // 2. Careers Page Data
         \App\Models\JobPosting::create([
@@ -246,7 +246,7 @@ class MonolithicDesignEngineTest extends TestCase
         $careersResponse->assertStatus(200);
         $careersResponse->assertSee('Senior Distributed Systems Engineer');
         $careersResponse->assertSee('Remote, Indonesia');
-        $careersResponse->assertSee('rr-btn');
+        $careersResponse->assertSee('btn-editorial');
 
         // 3. Contact Page
         $contactResponse = $this->get('/contact');
@@ -254,7 +254,7 @@ class MonolithicDesignEngineTest extends TestCase
         $contactResponse->assertSee('name="name"', false);
         $contactResponse->assertSee('name="email"', false);
         $contactResponse->assertSee('PT Akselerasi Digital Mandiri');
-        $contactResponse->assertSee('rr-btn');
+        $contactResponse->assertSee('btn-editorial');
 
         // 4. Legal Pages
         $privacyResponse = $this->get('/privacy-policy');
@@ -291,7 +291,7 @@ class MonolithicDesignEngineTest extends TestCase
         $blogResponse->assertStatus(200);
         $blogResponse->assertSee('The Resurgence of the Majestic Monolith');
         $blogResponse->assertSee('Architecture');
-        $blogResponse->assertSee('rr-btn');
+        $blogResponse->assertSee('btn-editorial');
 
         $articleResponse = $this->get('/blog/resurgence-of-majestic-monolith');
         $articleResponse->assertStatus(200);
@@ -302,7 +302,7 @@ class MonolithicDesignEngineTest extends TestCase
         $notFoundResponse = $this->get('/non-existent-route-404-check');
         $notFoundResponse->assertStatus(404);
         $notFoundResponse->assertSee('404');
-        $notFoundResponse->assertSee('rr-btn');
+        $notFoundResponse->assertSee('btn-editorial');
     }
 
     public function test_strict_zero_legacy_tokens_and_perfect_theme_awareness(): void
