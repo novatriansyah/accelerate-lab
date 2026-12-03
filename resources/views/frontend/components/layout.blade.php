@@ -98,16 +98,6 @@
 </head>
 <body class="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#090D16] text-slate-900 dark:text-white font-sans antialiased selection:bg-[#00BFA5]/20 selection:text-[#00BFA5] transition-colors duration-300 overflow-x-clip">
 
-    {{-- Magnetic Cursor DOM (hidden to prevent layout overflow per anti-slop standards) --}}
-    <div class="cb-cursor hidden pointer-events-none" aria-hidden="true">
-        <div class="cb-cursor-text"></div>
-    </div>
-
-    {{-- Ambient Canvas Radial Glow --}}
-    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[550px] pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
-        <div class="absolute top-[-150px] left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-gradient-to-b from-[#00BFA5]/10 via-[#00BFA5]/5 to-transparent blur-[120px] rounded-full"></div>
-    </div>
-
     {{-- Skip to Main Content (Accessibility) --}}
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -125,19 +115,5 @@
     {{-- Floating Global Widgets --}}
     @include('frontend.components.whatsapp-button')
     <x-consultation-modal />
-
-    {{-- Alpine Theme Controller Script --}}
-    <script>
-        function toggleTheme() {
-            var isDark = document.documentElement.classList.contains('dark');
-            if (isDark) {
-                document.documentElement.classList.remove('dark');
-                localStorage.setItem('theme', 'light');
-            } else {
-                document.documentElement.classList.add('dark');
-                localStorage.setItem('theme', 'dark');
-            }
-        }
-    </script>
 </body>
 </html>

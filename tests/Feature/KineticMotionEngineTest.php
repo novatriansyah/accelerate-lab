@@ -8,11 +8,15 @@ use Tests\TestCase;
 class KineticMotionEngineTest extends TestCase
 {
     use RefreshDatabase;
-    public function test_layout_contains_magnetic_cursor_and_motion_hooks(): void
+
+    public function test_dead_magnetic_cursor_is_removed_and_motion_engine_honors_reduced_motion(): void
     {
-        $response = $this->get('/');
-        $response->assertStatus(200);
-        $response->assertSee('cb-cursor', false);
-        $response->assertSee('cb-cursor-text', false);
+        $this->assertFileDoesNotExist(resource_path('js/magnetic-cursor.js'));
+
+        $appJs = file_get_contents(resource_path('js/app.js'));
+        $this->assertStringNotContainsString('magnetic-cursor', $appJs);
+        $this->assertStringContainsString('prefers-reduced-motion: reduce', $appJs);
+        $this->assertStringNotContainsString('opacity: 0', $appJs);
+        $this->assertStringContainsString('window.toggleTheme', $appJs);
     }
 }

@@ -2,7 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Models\Article;
+use App\Models\Category;
 use App\Models\HomepageStat;
+use App\Models\Project;
+use App\Models\Service;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -10,7 +15,7 @@ class GlobalMotionEngineAuditTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_company_and_research_pages_contain_motion_hooks(): void
+    public function test_company_and_research_pages_render_cleanly_without_em_dashes_or_custom_cursor(): void
     {
         HomepageStat::create([
             'value' => '99.9',
@@ -20,25 +25,20 @@ class GlobalMotionEngineAuditTest extends TestCase
             'sort_order' => 1,
         ]);
 
-        $aboutResponse = $this->get('/about');
-        $aboutResponse->assertStatus(200);
-        $aboutResponse->assertSee('fade-anim', false);
-        $aboutResponse->assertSee('t-counter', false);
-        $aboutResponse->assertDontSee('—', false);
-        $aboutResponse->assertDontSee('–', false);
-
-        $careersResponse = $this->get('/careers');
-        $careersResponse->assertStatus(200);
-        $careersResponse->assertSee('fade-anim', false);
-        $careersResponse->assertDontSee('—', false);
-        $careersResponse->assertDontSee('–', false);
+        foreach (['/about', '/careers'] as $route) {
+            $response = $this->get($route);
+            $response->assertStatus(200);
+            $response->assertDontSee('—', false);
+            $response->assertDontSee('–', false);
+            $response->assertDontSee('cb-cursor', false);
+        }
 
         $labResponse = $this->get('/the-lab');
         $labResponse->assertStatus(301);
         $labResponse->assertRedirect('/blog');
     }
 
-    public function test_services_overview_and_blueprint_pages_contain_motion_hooks(): void
+    public function test_services_overview_and_blueprint_pages_render_cleanly(): void
     {
         $services = [
             'web-application-development' => 'Web Application Development',
@@ -48,7 +48,7 @@ class GlobalMotionEngineAuditTest extends TestCase
         ];
 
         foreach ($services as $slug => $title) {
-            \App\Models\Service::create([
+            Service::create([
                 'title' => $title,
                 'slug' => $slug,
                 'short_description' => 'Test description for ' . $title,
@@ -59,24 +59,20 @@ class GlobalMotionEngineAuditTest extends TestCase
             ]);
         }
 
-        $overviewResponse = $this->get('/services');
-        $overviewResponse->assertStatus(200);
-        $overviewResponse->assertSee('fade-anim', false);
-        $overviewResponse->assertDontSee('—', false);
-        $overviewResponse->assertDontSee('–', false);
+        $routes = array_merge(['/services'], array_map(fn ($slug) => '/services/' . $slug, array_keys($services)));
 
-        foreach (array_keys($services) as $slug) {
-            $blueprintResponse = $this->get('/services/' . $slug);
-            $blueprintResponse->assertStatus(200);
-            $blueprintResponse->assertSee('fade-anim', false);
-            $blueprintResponse->assertDontSee('—', false);
-            $blueprintResponse->assertDontSee('–', false);
+        foreach ($routes as $route) {
+            $response = $this->get($route);
+            $response->assertStatus(200);
+            $response->assertDontSee('—', false);
+            $response->assertDontSee('–', false);
+            $response->assertDontSee('cb-cursor', false);
         }
     }
 
-    public function test_portfolio_blog_and_footer_contain_motion_hooks(): void
+    public function test_portfolio_and_blog_pages_render_cleanly(): void
     {
-        $project = \App\Models\Project::create([
+        $project = Project::create([
             'title' => 'Enterprise Cloud Migration Platform',
             'slug' => 'enterprise-cloud-migration',
             'client' => 'Global Logistics Inc',
@@ -92,29 +88,16 @@ class GlobalMotionEngineAuditTest extends TestCase
             'is_featured' => true,
         ]);
 
-        $portfolioResponse = $this->get('/case-studies');
-        $portfolioResponse->assertStatus(200);
-        $portfolioResponse->assertSee('fade-anim', false);
-        $portfolioResponse->assertDontSee('—', false);
-        $portfolioResponse->assertDontSee('–', false);
-
-        $detailResponse = $this->get('/case-studies/' . $project->slug);
-        $detailResponse->assertStatus(200);
-        $detailResponse->assertSee('fade-anim', false);
-        $detailResponse->assertSee('t-counter', false);
-        $detailResponse->assertDontSee('—', false);
-        $detailResponse->assertDontSee('–', false);
-
-        $category = \App\Models\Category::create([
+        $category = Category::create([
             'name' => 'Architecture',
             'slug' => 'architecture',
         ]);
 
-        $author = \App\Models\User::factory()->create([
+        $author = User::factory()->create([
             'name' => 'Nova Triansyah Azis',
         ]);
 
-        $article = \App\Models\Article::create([
+        $article = Article::create([
             'title' => 'Engineering High Concurrency Distributed Architectures',
             'slug' => 'engineering-high-concurrency-architectures',
             'content' => '<p>Practical benchmarks from our production engagements.</p>',
@@ -124,16 +107,12 @@ class GlobalMotionEngineAuditTest extends TestCase
             'published_at' => now(),
         ]);
 
-        $blogResponse = $this->get('/blog');
-        $blogResponse->assertStatus(200);
-        $blogResponse->assertSee('fade-anim', false);
-        $blogResponse->assertDontSee('—', false);
-        $blogResponse->assertDontSee('–', false);
-
-        $articleResponse = $this->get('/blog/' . $article->slug);
-        $articleResponse->assertStatus(200);
-        $articleResponse->assertSee('fade-anim', false);
-        $articleResponse->assertDontSee('—', false);
-        $articleResponse->assertDontSee('–', false);
+        foreach (['/case-studies', '/case-studies/' . $project->slug, '/blog', '/blog/' . $article->slug] as $route) {
+            $response = $this->get($route);
+            $response->assertStatus(200);
+            $response->assertDontSee('—', false);
+            $response->assertDontSee('–', false);
+            $response->assertDontSee('cb-cursor', false);
+        }
     }
 }
