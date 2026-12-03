@@ -1,161 +1,155 @@
-/* ==========================================================================
-   Accelerate Lab Design System
-   Accelerate Lab Proprietary Kinetic Design Engine
-   Primary Brand Accent: #00BFA5 (Electric Teal)
-   ========================================================================== */
-
-:root {
-    --primary: #00BFA5;
-    --primary-hover: #00D5B5;
-    --primary-active: #009688;
-    --primary-glow: rgba(0, 191, 165, 0.25);
-}
+/* Hallmark · v2.0.0 · theme: custom · genre: modern-minimal · built: redesign · redesign: full · idea: "Technical Editorial engineering sheet anchored by real shipped system artifacts" · vibe: "precise technical editorial engineered systems" · hero: Stage · nav: edge-aligned · footer: mast · posture: Restrained · axes: light-dark/grotesk/chromatic-teal */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: V, replaced nested bento glass with single-layer editorial rules and real system artifacts */
 
 /* --------------------------------------------------------------------------
-   Kinetic Button Engine (.rr-btn)
-   Double-text vertical slide micro-animation
+   Editorial Action Controls (Accessible >=44px height, single-line, 8 states)
    -------------------------------------------------------------------------- */
+.btn-editorial,
 .rr-btn {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border-radius: 9999px;
-    padding: 0.75rem 1.75rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1;
-    text-decoration: none;
-    cursor: pointer;
-    vertical-align: middle;
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 12px 20px;
+  border-radius: var(--radius-control);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
 }
 
-.rr-btn .btn-wrap {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    height: 1.2em;
+.btn-editorial:active,
+.rr-btn:active {
+  transform: scale(0.985);
 }
 
-.rr-btn .text-1,
-.rr-btn .text-2 {
-    display: block;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    white-space: nowrap;
+.btn-editorial:disabled,
+.rr-btn:disabled,
+.btn-editorial[aria-disabled="true"],
+.rr-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
 }
 
-.rr-btn .text-2 {
-    position: absolute;
-    top: 100%;
-    left: 0;
-}
-
-.rr-btn:hover .text-1 {
-    transform: translateY(-100%);
-}
-
-.rr-btn:hover .text-2 {
-    transform: translateY(-100%);
-}
-
-/* Button Variants */
+.btn-editorial-primary,
 .rr-btn-primary {
-    background-color: #00BFA5;
-    color: #090D16;
-    box-shadow: 0 4px 20px rgba(0, 191, 165, 0.25);
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-color: var(--color-accent);
 }
+
+.btn-editorial-primary:hover,
 .rr-btn-primary:hover {
-    background-color: #00D5B5;
-    box-shadow: 0 6px 28px rgba(0, 191, 165, 0.4);
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
 }
 
-/* Primary buttons with explicit text-white (e.g. WhatsApp green button) */
-.rr-btn-primary.text-white,
-.rr-btn-primary[class*="text-white"] {
-    color: #FFFFFF !important;
-}
-
-/* Outline / Border Variant */
+.btn-editorial-outline,
 .rr-btn-border,
 .rr-btn-outline {
-    background-color: transparent;
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    color: #0F172A;
+  background-color: transparent;
+  border-color: var(--color-rule-strong);
+  color: var(--color-ink);
 }
-:is(.dark) .rr-btn-border,
-:is(.dark) .rr-btn-outline {
-    border-color: rgba(255, 255, 255, 0.2);
-    color: #FFFFFF;
-}
+
+.btn-editorial-outline:hover,
 .rr-btn-border:hover,
 .rr-btn-outline:hover {
-    border-color: #00BFA5;
-    color: #00BFA5;
-    background-color: rgba(0, 191, 165, 0.05);
-}
-:is(.dark) .rr-btn-border:hover,
-:is(.dark) .rr-btn-outline:hover {
-    border-color: #00BFA5;
-    color: #00BFA5;
-    background-color: rgba(0, 191, 165, 0.12);
+  border-color: var(--color-accent-text);
+  color: var(--color-accent-text);
+  background-color: var(--color-accent-soft);
 }
 
-/* Dark surface context or explicit text-white on outline/border buttons (regardless of html dark mode) */
-:is([class*="bg-slate-900"], [class*="bg-slate-950"], [class*="bg-black"], [class*="from-slate-900"], .bg-slate-900) :is(.rr-btn-border, .rr-btn-outline),
-:is(.rr-btn-border, .rr-btn-outline).text-white,
-:is(.rr-btn-border, .rr-btn-outline)[class*="text-white"] {
-    border-color: rgba(255, 255, 255, 0.25);
-    color: #FFFFFF;
+.btn-editorial-whatsapp {
+  background-color: transparent;
+  border-color: var(--color-whatsapp);
+  color: var(--color-whatsapp);
 }
 
-:is([class*="bg-slate-900"], [class*="bg-slate-950"], [class*="bg-black"], [class*="from-slate-900"], .bg-slate-900) :is(.rr-btn-border, .rr-btn-outline):hover,
-:is(.rr-btn-border, .rr-btn-outline).text-white:hover,
-:is(.rr-btn-border, .rr-btn-outline)[class*="text-white"]:hover {
-    border-color: #00BFA5;
-    color: #00BFA5;
-    background-color: rgba(0, 191, 165, 0.12);
+.btn-editorial-whatsapp:hover {
+  background-color: var(--color-whatsapp);
+  border-color: var(--color-whatsapp);
+  color: var(--color-whatsapp-ink);
 }
 
-/* --------------------------------------------------------------------------
-   Accelerate Bento Container & Blueprint Cards
-   -------------------------------------------------------------------------- */
-.bento-card {
-    border-radius: 1.5rem; /* rounded-3xl */
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+/* Dark surface context compatibility for explicit light-ink outlines */
+.text-white.rr-btn-border,
+.text-white.rr-btn-outline {
+  color: var(--color-ink);
 }
 
-.bento-card:hover {
-    transform: translateY(-3px);
-}
-
-/* Subtle dot grid pattern */
-.bg-dot-grid {
-    background-image: radial-gradient(circle, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-    background-size: 24px 24px;
-}
-:is(.dark) .bg-dot-grid {
-    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+.rr-btn-primary.text-white {
+  background-color: var(--color-whatsapp);
+  border-color: var(--color-whatsapp);
+  color: var(--color-whatsapp-ink);
 }
 
 /* --------------------------------------------------------------------------
-   Bento Mouse Spotlight
+   Editorial Surface Helpers (Single containment layer, hairline rules)
    -------------------------------------------------------------------------- */
-.spotlight-card {
-    position: relative;
-    overflow: hidden;
+.surface-panel {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-panel);
 }
 
-.spotlight-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(600px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), rgba(0, 191, 165, 0.12), transparent 40%);
-    pointer-events: none;
-    z-index: 1;
-    transition: opacity 0.5s ease;
+.surface-well {
+  background-color: var(--color-paper-2);
+  color: var(--color-ink);
+  border-radius: var(--radius-panel);
 }
 
+.hairline-rule {
+  border-color: var(--color-rule);
+}
+
+.editorial-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-rule-strong);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+
+.editorial-input::placeholder {
+  color: var(--color-ink-muted);
+  opacity: 0.85;
+}
+
+.editorial-input:focus {
+  border-color: var(--color-focus);
+}
+
+.editorial-input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+/* Progressive entrance (visible by default even with JS disabled) */
+.js-motion-pending .motion-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.motion-reveal {
+  transition:
+    opacity 360ms var(--ease-out),
+    transform 360ms var(--ease-out);
+}
