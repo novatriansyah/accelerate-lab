@@ -9,11 +9,7 @@
 <section class="pt-10 pb-12 md:pt-14 md:pb-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                Who We Are &amp; Why We Build
-            </p>
-
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)] mt-3">
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)]">
                 Engineering Without Compromise.
             </h1>
 
@@ -63,13 +59,10 @@
         <div class="surface-panel p-6 sm:p-10 lg:p-12">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                 <div class="lg:col-span-5">
-                    <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                        Our Core Manifesto
-                    </p>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)] mt-2 mb-5">
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)] mb-5">
                         Practical Engineering for Real Business Results.
                     </h2>
-                    <p class="text-sm sm:text-base text-[var(--color-ink-muted)] leading-relaxed mb-6">
+                    <p class="text-sm sm:text-base text-[var(--color-ink-muted)] leading-relaxed mb-6 max-w-[65ch]">
                         Many digital initiatives fail because of fragile, rushed solutions that break under operational load. At Accelerate Lab, we practice disciplined engineering, clean architecture, and automated verification from day one so your software investment compounds safely.
                     </p>
                     <div class="flex flex-wrap gap-2 text-xs font-mono">
@@ -81,25 +74,21 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="surface-well p-5 border border-[var(--color-rule)]">
-                        <p class="font-mono text-xs font-bold text-[var(--color-accent-text)]">01</p>
-                        <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mt-2 mb-1.5">Speed &amp; Efficiency</h3>
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[var(--color-rule)] lg:pl-10">
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-1.5">Speed &amp; Efficiency</h3>
                         <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">Integrated architectures that eliminate sluggish workflows and keep transactions fast.</p>
                     </div>
-                    <div class="surface-well p-5 border border-[var(--color-rule)]">
-                        <p class="font-mono text-xs font-bold text-[var(--color-accent-text)]">02</p>
-                        <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mt-2 mb-1.5">Resilience &amp; Security</h3>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-1.5">Resilience &amp; Security</h3>
                         <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">Proactive automated testing and secure data practices to maintain round-the-clock reliability.</p>
                     </div>
-                    <div class="surface-well p-5 border border-[var(--color-rule)]">
-                        <p class="font-mono text-xs font-bold text-[var(--color-accent-text)]">03</p>
-                        <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mt-2 mb-1.5">High-Conversion Design</h3>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-1.5">High-Conversion Design</h3>
                         <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">Intuitive interfaces and clear interactions that simplify everyday work and lift adoption.</p>
                     </div>
-                    <div class="surface-well p-5 border border-[var(--color-rule)]">
-                        <p class="font-mono text-xs font-bold text-[var(--color-accent-text)]">04</p>
-                        <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mt-2 mb-1.5">Clarity &amp; Real ROI</h3>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-1.5">Clarity &amp; Real ROI</h3>
                         <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">Transparent milestones, clear accountability, and steady focus on measurable business outcomes.</p>
                     </div>
                 </div>
@@ -112,10 +101,7 @@
 <section class="py-16 md:py-20 border-t border-[var(--color-rule)] bg-[var(--color-paper-2)]/50 motion-reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-12">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                Purpose &amp; Direction
-            </p>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)] mt-2">
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">
                 Vision, Mission &amp; Culture
             </h2>
             <p class="text-sm sm:text-base text-[var(--color-ink-muted)] mt-3">
@@ -125,24 +111,21 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <article class="surface-panel p-6 sm:p-8">
-                <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)] mb-2">Our Vision</p>
-                <h3 class="font-display text-xl font-bold text-[var(--color-ink)] mb-3">Where We Are Headed</h3>
+                <h3 class="font-display text-xl font-bold text-[var(--color-ink)] mb-3">Our Vision: Where We Are Headed</h3>
                 <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                     To be the most dependable digital engineering partner for growing businesses. We build software that works smoothly, looks great, and creates real value.
                 </p>
             </article>
 
             <article class="surface-panel p-6 sm:p-8">
-                <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)] mb-2">Our Mission</p>
-                <h3 class="font-display text-xl font-bold text-[var(--color-ink)] mb-3">What We Deliver Every Day</h3>
+                <h3 class="font-display text-xl font-bold text-[var(--color-ink)] mb-3">Our Mission: What We Deliver Every Day</h3>
                 <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                     To deliver clean, fast, and secure digital products with honest timelines, clear communication, and complete ownership for our clients.
                 </p>
             </article>
 
             <article class="surface-panel p-6 sm:p-8">
-                <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)] mb-2">Studio Culture</p>
-                <h3 class="font-display text-xl font-bold text-[var(--color-ink)] mb-3">How We Work Together</h3>
+                <h3 class="font-display text-xl font-bold text-[var(--color-ink)] mb-3">Studio Culture: How We Work Together</h3>
                 <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                     Build it right the first time, be helpful rather than intimidating, and always keep commitments.
                 </p>
@@ -158,10 +141,7 @@
 <section class="py-16 md:py-20 border-t border-[var(--color-rule)] motion-reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-12">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                The Pillars
-            </p>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)] mt-2">
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">
                 Core Values
             </h2>
             <p class="text-sm sm:text-base text-[var(--color-ink-muted)] mt-3">
@@ -173,46 +153,46 @@
             @if(isset($coreValues) && $coreValues->isNotEmpty())
                 @foreach($coreValues as $value)
                     <article class="surface-panel p-6">
-                        <span class="w-10 h-10 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] inline-flex items-center justify-center text-[var(--color-accent-text)] mb-4">
-                            <x-app-icon name="check_circle" class="w-5 h-5" />
-                        </span>
-                        <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-2">{{ $value->title }}</h3>
+                        <div class="flex items-center gap-2.5 mb-2.5">
+                            <x-app-icon name="check_circle" class="w-5 h-5 text-[var(--color-accent-text)] shrink-0" />
+                            <h3 class="font-display text-lg font-bold text-[var(--color-ink)]">{{ $value->title }}</h3>
+                        </div>
                         <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">{{ $value->description }}</p>
                     </article>
                 @endforeach
             @else
                 <article class="surface-panel p-6">
-                    <span class="w-10 h-10 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] inline-flex items-center justify-center text-[var(--color-accent-text)] mb-4">
-                        <x-app-icon name="code" class="w-5 h-5" />
-                    </span>
-                    <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-2">Quality Over Hype</h3>
+                    <div class="flex items-center gap-2.5 mb-2.5">
+                        <x-app-icon name="code" class="w-5 h-5 text-[var(--color-accent-text)] shrink-0" />
+                        <h3 class="font-display text-lg font-bold text-[var(--color-ink)]">Quality Over Hype</h3>
+                    </div>
                     <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                         Clean code, fast loading speeds, and solid architecture, without unnecessary technical jargon or overcomplicated solutions.
                     </p>
                 </article>
                 <article class="surface-panel p-6">
-                    <span class="w-10 h-10 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] inline-flex items-center justify-center text-[var(--color-accent-text)] mb-4">
-                        <x-app-icon name="mail" class="w-5 h-5" />
-                    </span>
-                    <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-2">Honest &amp; Clear Communication</h3>
+                    <div class="flex items-center gap-2.5 mb-2.5">
+                        <x-app-icon name="mail" class="w-5 h-5 text-[var(--color-accent-text)] shrink-0" />
+                        <h3 class="font-display text-lg font-bold text-[var(--color-ink)]">Honest &amp; Clear Communication</h3>
+                    </div>
                     <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                         No corporate buzzwords or hidden fees. Realistic estimates and plain terms.
                     </p>
                 </article>
                 <article class="surface-panel p-6">
-                    <span class="w-10 h-10 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] inline-flex items-center justify-center text-[var(--color-accent-text)] mb-4">
-                        <x-app-icon name="shield" class="w-5 h-5" />
-                    </span>
-                    <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-2">100% Client Ownership</h3>
+                    <div class="flex items-center gap-2.5 mb-2.5">
+                        <x-app-icon name="shield" class="w-5 h-5 text-[var(--color-accent-text)] shrink-0" />
+                        <h3 class="font-display text-lg font-bold text-[var(--color-ink)]">100% Client Ownership</h3>
+                    </div>
                     <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                         Everything we build belongs to the client with zero vendor lock-in.
                     </p>
                 </article>
                 <article class="surface-panel p-6">
-                    <span class="w-10 h-10 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] inline-flex items-center justify-center text-[var(--color-accent-text)] mb-4">
-                        <x-app-icon name="check_circle" class="w-5 h-5" />
-                    </span>
-                    <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-2">Reliability &amp; Care</h3>
+                    <div class="flex items-center gap-2.5 mb-2.5">
+                        <x-app-icon name="check_circle" class="w-5 h-5 text-[var(--color-accent-text)] shrink-0" />
+                        <h3 class="font-display text-lg font-bold text-[var(--color-ink)]">Reliability &amp; Care</h3>
+                    </div>
                     <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                         Thorough testing, meeting deadlines, and dependable long-term support.
                     </p>
@@ -227,10 +207,7 @@
 <section class="py-16 md:py-20 border-t border-[var(--color-rule)] motion-reveal">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-12">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                The Journey
-            </p>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)] mt-2">
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">
                 Milestones
             </h2>
             <p class="text-sm sm:text-base text-[var(--color-ink-muted)] mt-3">
@@ -261,10 +238,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-                <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                    The Minds Behind Accelerate Lab
-                </p>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)] mt-2">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">
                     Leadership &amp; Engineering
                 </h2>
                 <p class="text-sm sm:text-base text-[var(--color-ink-muted)] mt-3 max-w-2xl">

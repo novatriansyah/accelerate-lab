@@ -39,11 +39,7 @@
 <section class="pt-10 pb-12 md:pt-14 md:pb-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                Join Our Engineering Cohort
-            </p>
-
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)] mt-3">
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)]">
                 Build Systems That Handle Real Scale.
             </h1>
 
@@ -57,48 +53,47 @@
 <section class="py-12 md:py-16 border-t border-[var(--color-rule)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-10">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">The Operating System</p>
-            <h2 class="font-display text-3xl font-bold tracking-tight text-[var(--color-ink)] mt-2">
+            <h2 class="font-display text-3xl font-bold tracking-tight text-[var(--color-ink)]">
                 Why Work With Us
             </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <article class="surface-panel p-6">
-                <span class="w-10 h-10 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] inline-flex items-center justify-center text-[var(--color-accent-text)] mb-4">
-                    <x-app-icon name="schedule" class="w-5 h-5" />
-                </span>
-                <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-2">Deep Focus Hours</h3>
+                <div class="flex items-center gap-2.5 mb-2.5">
+                    <x-app-icon name="schedule" class="w-5 h-5 text-[var(--color-accent-text)] shrink-0" />
+                    <h3 class="font-display text-lg font-bold text-[var(--color-ink)]">Deep Focus Hours</h3>
+                </div>
                 <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                     Asynchronous defaults and protected multi-hour engineering blocks instead of recurring status calls.
                 </p>
             </article>
 
             <article class="surface-panel p-6">
-                <span class="w-10 h-10 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] inline-flex items-center justify-center text-[var(--color-accent-text)] mb-4">
-                    <x-app-icon name="location" class="w-5 h-5" />
-                </span>
-                <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-2">Remote-First Culture</h3>
+                <div class="flex items-center gap-2.5 mb-2.5">
+                    <x-app-icon name="location" class="w-5 h-5 text-[var(--color-accent-text)] shrink-0" />
+                    <h3 class="font-display text-lg font-bold text-[var(--color-ink)]">Remote-First Culture</h3>
+                </div>
                 <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                     Work asynchronously across Indonesia and Asia-Pacific with clear accountability for shipped outcomes.
                 </p>
             </article>
 
             <article class="surface-panel p-6">
-                <span class="w-10 h-10 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] inline-flex items-center justify-center text-[var(--color-accent-text)] mb-4">
-                    <x-app-icon name="shield" class="w-5 h-5" />
-                </span>
-                <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-2">Strict Test Hygiene</h3>
+                <div class="flex items-center gap-2.5 mb-2.5">
+                    <x-app-icon name="shield" class="w-5 h-5 text-[var(--color-accent-text)] shrink-0" />
+                    <h3 class="font-display text-lg font-bold text-[var(--color-ink)]">Strict Test Hygiene</h3>
+                </div>
                 <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                     Every change requires automated test verification, keeping codebases durable and pleasant to evolve.
                 </p>
             </article>
 
             <article class="surface-panel p-6">
-                <span class="w-10 h-10 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] inline-flex items-center justify-center text-[var(--color-accent-text)] mb-4">
-                    <x-app-icon name="code" class="w-5 h-5" />
-                </span>
-                <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-2">Learning &amp; Tools Budget</h3>
+                <div class="flex items-center gap-2.5 mb-2.5">
+                    <x-app-icon name="code" class="w-5 h-5 text-[var(--color-accent-text)] shrink-0" />
+                    <h3 class="font-display text-lg font-bold text-[var(--color-ink)]">Learning &amp; Tools Budget</h3>
+                </div>
                 <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                     Support for reference books, software tooling licenses, and core workstation upgrades.
                 </p>
@@ -110,8 +105,7 @@
 <section class="py-12 md:py-16 border-t border-[var(--color-rule)] bg-[var(--color-paper-2)]/50">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">Available Roles</p>
-            <h2 class="font-display text-3xl font-bold tracking-tight text-[var(--color-ink)] mt-2">Open Positions</h2>
+            <h2 class="font-display text-3xl font-bold tracking-tight text-[var(--color-ink)]">Open Positions</h2>
             <p class="text-sm sm:text-base text-[var(--color-ink-muted)] mt-2">
                 Explore active openings or share your portfolio directly.
             </p>
@@ -156,11 +150,9 @@
             </div>
         @else
             <div class="surface-panel p-8 sm:p-12 text-center">
-                <div class="w-12 h-12 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] inline-flex items-center justify-center text-[var(--color-accent-text)] mb-4">
-                    <x-app-icon name="inbox" class="w-6 h-6" />
-                </div>
-                <h3 class="font-display text-2xl font-bold text-[var(--color-ink)] mb-2">
-                    No Active Openings Right Now
+                <h3 class="font-display text-2xl font-bold text-[var(--color-ink)] inline-flex items-center justify-center gap-2.5 mb-2">
+                    <x-app-icon name="inbox" class="w-6 h-6 text-[var(--color-accent-text)]" />
+                    <span>No Active Openings Right Now</span>
                 </h3>
                 <p class="text-sm sm:text-base text-[var(--color-ink-muted)] max-w-md mx-auto mb-6">
                     We do not have a dedicated seat open today, yet we are always open to reviewing thoughtful portfolios from senior builders.

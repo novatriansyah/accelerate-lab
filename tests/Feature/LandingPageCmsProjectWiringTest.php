@@ -12,6 +12,9 @@ class LandingPageCmsProjectWiringTest extends TestCase
 
     public function test_homepage_renders_project_image_and_metadata_from_cms(): void
     {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        \Illuminate\Support\Facades\Storage::disk('public')->put('projects/alpha-preview.webp', 'img-bytes');
+
         $project = Project::create([
             'title' => 'Alpha Logistics Core',
             'slug' => 'alpha-logistics-core',

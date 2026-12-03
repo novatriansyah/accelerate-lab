@@ -8,11 +8,7 @@
 <section class="pt-10 pb-12 md:pt-14 md:pb-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                Portfolio &amp; Verified Outcomes
-            </p>
-
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)] mt-3">
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)]">
                 Engineered Solutions, Measurable Impact.
             </h1>
 
@@ -28,12 +24,12 @@
         <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
             <nav aria-label="Filter case studies by industry" class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('case-studies') }}"
-                   class="min-h-[44px] px-4 py-2 inline-flex items-center rounded-[var(--radius-control)] text-sm font-semibold transition-colors {{ empty($currentIndustry) ? 'bg-[var(--color-accent)] text-white dark:text-[#080C0B]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)]' }}">
+                   class="min-h-[44px] px-4 py-2 inline-flex items-center rounded-[var(--radius-control)] text-sm font-semibold transition-colors {{ empty($currentIndustry) ? 'bg-[var(--color-accent)] text-[var(--color-accent-ink)]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)]' }}">
                     All Industries
                 </a>
                 @foreach($industries as $ind)
                     <a href="{{ route('case-studies', ['industry' => $ind]) }}"
-                       class="min-h-[44px] px-4 py-2 inline-flex items-center rounded-[var(--radius-control)] text-sm font-semibold transition-colors {{ ($currentIndustry ?? '') === $ind ? 'bg-[var(--color-accent)] text-white dark:text-[#080C0B]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)]' }}">
+                       class="min-h-[44px] px-4 py-2 inline-flex items-center rounded-[var(--radius-control)] text-sm font-semibold transition-colors {{ ($currentIndustry ?? '') === $ind ? 'bg-[var(--color-accent)] text-[var(--color-accent-ink)]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)]' }}">
                         {{ $ind }}
                     </a>
                 @endforeach

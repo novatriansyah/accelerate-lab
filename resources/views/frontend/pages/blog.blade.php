@@ -8,11 +8,7 @@
 <section class="pt-10 pb-12 md:pt-14 md:pb-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                Engineering Dispatches &amp; Field Notes
-            </p>
-
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)] mt-3">
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)]">
                 Insights &amp; Architectural Notes
             </h1>
 
@@ -80,8 +76,7 @@
 <section class="py-12 md:py-16 border-t border-[var(--color-rule)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">Archive</p>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-ink)] mt-1">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-ink)]">
                 Latest Publications
             </h2>
         </div>

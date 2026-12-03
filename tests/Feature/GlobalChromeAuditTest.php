@@ -35,6 +35,7 @@ class GlobalChromeAuditTest extends TestCase
         $headerHtml = $headerMatches[0] ?? '';
         $this->assertNotEmpty($headerHtml);
         $this->assertStringNotContainsString('class="text-2"', $headerHtml);
+        $this->assertStringContainsString('hidden dark:block', $headerHtml);
     }
 
     public function test_footer_uses_consistent_theme_surfaces_without_ping_dots_or_fake_telemetry(): void

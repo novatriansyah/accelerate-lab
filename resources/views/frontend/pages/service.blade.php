@@ -60,11 +60,7 @@
         </nav>
 
         <div class="max-w-4xl">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                {{ strtoupper($service->category ?? 'Engineering Capability') }}
-            </p>
-
-            <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)] mt-3">
+            <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)]">
                 {{ $service->title }}
             </h1>
 

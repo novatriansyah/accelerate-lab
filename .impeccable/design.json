@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T18:43:00+07:00",
+  "title": "Design System: Accelerate Lab",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(97.8% 0.004 172)",
+        "tonalRamp": ["oklch(99.3% 0.002 172)", "oklch(97.8% 0.004 172)", "oklch(94.8% 0.006 172)", "oklch(86% 0.008 172)"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "oklch(18% 0.014 225)",
+        "tonalRamp": ["oklch(18% 0.014 225)", "oklch(43% 0.014 225)", "oklch(66% 0.012 172)"]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accelerate Teal",
+        "canonical": "oklch(68% 0.145 172)",
+        "tonalRamp": ["oklch(93% 0.025 172)", "oklch(68% 0.145 172)", "oklch(63% 0.15 172)", "oklch(43% 0.115 172)"]
+      },
+      "whatsapp": {
+        "role": "secondary",
+        "displayName": "WhatsApp Emerald",
+        "canonical": "oklch(47% 0.115 152)",
+        "tonalRamp": ["oklch(98.5% 0.004 152)", "oklch(47% 0.115 152)", "oklch(42% 0.12 152)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Headline (Rethink Sans)", "purpose": "Single hero H1 per page at tight display tracking." },
+      "headline": { "displayName": "Section Headline (Rethink Sans)", "purpose": "Major section anchors without decorative kickers." },
+      "title": { "displayName": "Card / Subhead (Rethink Sans)", "purpose": "Card headings, pillar labels, and accordion triggers." },
+      "body": { "displayName": "Editorial Prose (Golos Text)", "purpose": "Primary narrative and operational documentation copy." },
+      "label": { "displayName": "Technical Metadata (Fragment Mono)", "purpose": "Form labels, dates, tabular metrics, and legal notices." }
+    },
+    "shadows": [
+      { "name": "modal-elevation", "value": "0 20px 25px -5px rgba(0, 0, 0, 0.1)", "purpose": "Reserved strictly for mobile drawer, modal dialogs, and floating action trigger." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Micro state and single scroll-triggered section entrance." },
+      { "name": "dur-micro", "value": "140ms", "purpose": "Hover, active, and border color state transitions." },
+      { "name": "dur-short", "value": "220ms", "purpose": "Drawer and dialog reveal cadence (disabled when prefers-reduced-motion: reduce)." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Editorial Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast primary action control sized at >=44px height.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Schedule Business Consultation</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 12px 20px; border-radius: 0.5rem; border: 1px solid oklch(68% 0.145 172); background: oklch(68% 0.145 172); color: oklch(15% 0.02 172); font-family: 'Golos Text', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1), transform 140ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: oklch(63% 0.15 172); border-color: oklch(63% 0.15 172); } .ds-btn-primary:active { transform: scale(0.985); } .ds-btn-primary:focus-visible { outline: 2px solid oklch(46% 0.14 172); outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Editorial Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary transparent action control with hairline border.",
+      "html": "<button type=\"button\" class=\"ds-btn-outline\">View All Projects</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 12px 20px; border-radius: 0.5rem; border: 1px solid oklch(66% 0.012 172); background: transparent; color: oklch(18% 0.014 225); font-family: 'Golos Text', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 140ms, border-color 140ms, color 140ms; } .ds-btn-outline:hover { background: oklch(93% 0.025 172); border-color: oklch(43% 0.115 172); color: oklch(43% 0.115 172); } .ds-btn-outline:focus-visible { outline: 2px solid oklch(46% 0.14 172); outline-offset: 2px; }"
+    },
+    {
+      "name": "WhatsApp Action Button",
+      "kind": "button",
+      "refersTo": "button-whatsapp",
+      "description": "Direct engineering desk WhatsApp link/button calibrated for light and dark legibility.",
+      "html": "<button type=\"button\" class=\"ds-btn-whatsapp\">Chat Directly via WhatsApp</button>",
+      "css": ".ds-btn-whatsapp { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 12px 20px; border-radius: 0.5rem; border: 1px solid oklch(47% 0.115 152); background: transparent; color: oklch(47% 0.115 152); font-family: 'Golos Text', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 140ms, color 140ms; } .ds-btn-whatsapp:hover { background: oklch(47% 0.115 152); color: oklch(98.5% 0.004 152); } .ds-btn-whatsapp:focus-visible { outline: 2px solid oklch(46% 0.14 172); outline-offset: 2px; }"
+    },
+    {
+      "name": "Editorial Form Input",
+      "kind": "input",
+      "refersTo": "input-editorial",
+      "description": "48px tall accessible input with clear invalid state handling.",
+      "html": "<input type=\"text\" class=\"ds-input\" placeholder=\"Nova Triansyah\" aria-label=\"Full Name\" />",
+      "css": ".ds-input { width: 100%; min-height: 48px; padding: 12px 16px; border-radius: 0.5rem; border: 1px solid oklch(66% 0.012 172); background: oklch(99.3% 0.002 172); color: oklch(18% 0.014 225); font-family: 'Golos Text', sans-serif; font-size: 0.9375rem; outline: none; transition: border-color 140ms; } .ds-input:focus { border-color: oklch(46% 0.14 172); } .ds-input[aria-invalid='true'] { border-color: oklch(50% 0.18 25); }"
+    },
+    {
+      "name": "Surface Panel Card",
+      "kind": "card",
+      "description": "Single-layer editorial panel separated by hairline rules rather than shadows or inner card boxes.",
+      "html": "<div class=\"ds-panel\"><h3>Architectural Precision from Day One</h3><p>Scoped directly by senior engineering leadership.</p></div>",
+      "css": ".ds-panel { padding: 24px; border-radius: 0.75rem; border: 1px solid oklch(86% 0.008 172); background: oklch(99.3% 0.002 172); color: oklch(18% 0.014 225); font-family: 'Golos Text', sans-serif; } .ds-panel h3 { margin: 0 0 8px; font-family: 'Rethink Sans', sans-serif; font-size: 1.125rem; font-weight: 700; } .ds-panel p { margin: 0; color: oklch(43% 0.014 225); font-size: 0.875rem; line-height: 1.6; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Technical Engineering Ledger",
+    "overview": "Accelerate Lab communicates senior engineering authority through crisp typographic hierarchy, real production outcomes, and calm spatial pacing rather than SaaS ornament. Dual-mode OKLCH paper and dark slate surfaces pair cleanly with Accelerate Teal (hue 172) and self-hosted Rethink Sans, Golos Text, and Fragment Mono fonts.",
+    "keyCharacteristics": [
+      "OKLCH dual-mode palette calibrated for WCAG 2.2 AA contrast",
+      "Zero decorative hero kickers, card-in-card nesting, or blur orbs",
+      "Single main landmark and >=44px interactive touch targets across desktop and mobile",
+      "Resilient MediaUrl storage resolution with safe fallbacks"
+    ],
+    "rules": [
+      { "name": "The Single-Accent Restraint Rule", "body": "Accelerate Teal appears strictly on primary CTAs, active tabs/nav states, focus rings, and essential accents — never as ambient blurred canvas glows.", "section": "colors" },
+      { "name": "The Hairline Containment Rule", "body": "Separate subsections with 1px structural rules rather than nesting rounded boxes inside cards.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do pair Rethink Sans headlines directly with concise Golos Text lead prose.",
+      "Do use MediaUrl::resolve() for all public storage images.",
+      "Do constrain narrative blocks to 65ch-68ch."
+    ],
+    "donts": [
+      "Don't add transition: all, gradient text headings, or glowing blur orbs.",
+      "Don't stack uppercase kickers above headings or place icon-tile badges above titles.",
+      "Don't duplicate <main> inside page views."
+    ]
+  }
+}

@@ -7,6 +7,7 @@
 
 @php
     $heroStatsList = isset($heroStats) ? $heroStats->take(3) : collect();
+    $capabilityStatsList = isset($capabilityStats) ? $capabilityStats->take(3) : collect();
     $servicesList = isset($services) ? $services : collect();
     $projectsList = isset($recentProjects) ? $recentProjects : collect();
     $featuredProject = $projectsList->first();
@@ -20,16 +21,12 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div class="lg:col-span-7">
-                <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                    PT Akselerasi Digital Mandiri &middot; Jakarta
-                </p>
-
-                <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.03em] leading-[1.06] text-[var(--color-ink)] mt-4">
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.03em] leading-[1.06] text-[var(--color-ink)]">
                     Custom Software Systems &amp; Operational Automation for Measurable Growth.
                 </h1>
 
                 <p class="text-base sm:text-lg text-[var(--color-ink-muted)] max-w-2xl leading-relaxed mt-5">
-                    Engineered by our dedicated team of senior architects and systems engineers. Automating manual workflows, eliminating operational leakages, and ensuring 100% client code and database ownership.
+                    Engineered in Jakarta by <strong class="font-semibold text-[var(--color-ink)]">{{ $studio['legal_name'] }}</strong>'s dedicated team of senior architects and systems engineers. Automating manual workflows, eliminating operational leakages, and ensuring 100% client code and database ownership.
                 </p>
 
                 <div class="mt-7 flex flex-wrap items-center gap-3">
@@ -56,8 +53,7 @@
                 {{-- Three Editorial Engineering Commitments --}}
                 <div class="mt-10 pt-8 border-t border-[var(--color-rule)] grid grid-cols-1 sm:grid-cols-3 gap-6">
                     <div>
-                        <p class="font-mono text-xs text-[var(--color-accent-text)]">01</p>
-                        <h2 class="font-display text-sm font-bold text-[var(--color-ink)] mt-1">
+                        <h2 class="font-display text-sm font-bold text-[var(--color-ink)]">
                             Architectural Precision from Day One
                         </h2>
                         <p class="text-xs text-[var(--color-ink-muted)] mt-1.5 leading-relaxed">
@@ -65,8 +61,7 @@
                         </p>
                     </div>
                     <div>
-                        <p class="font-mono text-xs text-[var(--color-accent-text)]">02</p>
-                        <h2 class="font-display text-sm font-bold text-[var(--color-ink)] mt-1">
+                        <h2 class="font-display text-sm font-bold text-[var(--color-ink)]">
                             100% Client Ownership
                         </h2>
                         <p class="text-xs text-[var(--color-ink-muted)] mt-1.5 leading-relaxed">
@@ -74,8 +69,7 @@
                         </p>
                     </div>
                     <div>
-                        <p class="font-mono text-xs text-[var(--color-accent-text)]">03</p>
-                        <h2 class="font-display text-sm font-bold text-[var(--color-ink)] mt-1">
+                        <h2 class="font-display text-sm font-bold text-[var(--color-ink)]">
                             Rapid 2-4 Weeks Delivery
                         </h2>
                         <p class="text-xs text-[var(--color-ink-muted)] mt-1.5 leading-relaxed">
@@ -171,7 +165,7 @@
                         {{ $stat->value }}@if($stat->unit)<span class="text-sm font-mono font-medium text-[var(--color-accent-text)] ml-1.5">{{ $stat->unit }}</span>@endif
                     </dt>
                     <dd class="text-sm text-[var(--color-ink-muted)] mt-1">
-                        {{ $stat->label }}
+                        {{ __($stat->label) }}
                     </dd>
                 </div>
             @empty
@@ -200,12 +194,12 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-                <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                    Core Capabilities
-                </p>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)] mt-2">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">
                     End-to-End Digital Engineering
                 </h2>
+                <p class="text-sm sm:text-base text-[var(--color-ink-muted)] mt-2">
+                    Core engineering capabilities built around predictable scope and full client ownership.
+                </p>
             </div>
 
             <a href="{{ route('services') }}" class="btn-editorial btn-editorial-outline self-start md:self-auto">
@@ -214,14 +208,24 @@
             </a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @if($capabilityStatsList->isNotEmpty())
+            <dl class="mb-10 pb-8 border-b border-[var(--color-rule)] grid grid-cols-1 sm:grid-cols-3 gap-6">
+                @foreach($capabilityStatsList as $capStat)
+                    <div>
+                        <dt class="font-display text-2xl sm:text-3xl font-bold text-[var(--color-ink)] tabular-nums">
+                            {{ $capStat->value }}@if($capStat->unit)<span class="text-sm font-mono font-medium text-[var(--color-accent-text)] ml-1">{{ $capStat->unit }}</span>@endif
+                        </dt>
+                        <dd class="text-sm text-[var(--color-ink-muted)] mt-1">{{ __($capStat->label) }}</dd>
+                    </div>
+                @endforeach
+            </dl>
+        @endif
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             @forelse($servicesList as $index => $service)
                 <article class="surface-panel p-6 sm:p-7 flex flex-col justify-between transition-colors hover:border-[var(--color-rule-strong)]">
                     <div>
-                        <p class="font-mono text-xs font-medium text-[var(--color-accent-text)] tabular-nums">
-                            {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
-                        </p>
-                        <h3 class="font-display text-xl font-bold text-[var(--color-ink)] mt-3">
+                        <h3 class="font-display text-xl font-bold text-[var(--color-ink)]">
                             {{ $service->title }}
                         </h3>
                         <p class="text-sm text-[var(--color-ink-muted)] mt-2.5 leading-relaxed">
@@ -277,12 +281,12 @@
          }">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mb-10">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                System Architecture Blueprint
-            </p>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)] mt-2">
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">
                 Engineered for High-Concurrency Workloads
             </h2>
+            <p class="text-sm sm:text-base text-[var(--color-ink-muted)] mt-2">
+                Select a system architecture domain to inspect engineering standards and deliverable commitments.
+            </p>
         </div>
 
         {{-- Accessible Tab Controls --}}
@@ -300,7 +304,7 @@
                     aria-controls="tab-panel-web"
                     :tabindex="activeTab === 'web' ? '0' : '-1'"
                     class="min-h-[44px] px-5 py-2.5 rounded-[var(--radius-control)] text-sm font-semibold transition-colors"
-                    :class="activeTab === 'web' ? 'bg-[var(--color-accent)] text-white dark:text-[#080C0B]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)] hover:border-[var(--color-rule-strong)]'">
+                    :class="activeTab === 'web' ? 'bg-[var(--color-accent)] text-[var(--color-accent-ink)]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)] hover:border-[var(--color-rule-strong)]'">
                 Full-Stack Web Systems
             </button>
 
@@ -315,12 +319,12 @@
                     aria-controls="tab-panel-cloud"
                     :tabindex="activeTab === 'cloud' ? '0' : '-1'"
                     class="min-h-[44px] px-5 py-2.5 rounded-[var(--radius-control)] text-sm font-semibold transition-colors"
-                    :class="activeTab === 'cloud' ? 'bg-[var(--color-accent)] text-white dark:text-[#080C0B]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)] hover:border-[var(--color-rule-strong)]'">
+                    :class="activeTab === 'cloud' ? 'bg-[var(--color-accent)] text-[var(--color-accent-ink)]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)] hover:border-[var(--color-rule-strong)]'">
                 Cloud Infrastructure &amp; DevOps
             </button>
 
             <button x-ref="tab_mobile"
-                    id="tab_btn_mobile"
+                    id="tab-btn-mobile"
                     role="tab"
                     type="button"
                     @click="activeTab = 'mobile'"
@@ -330,7 +334,7 @@
                     aria-controls="tab-panel-mobile"
                     :tabindex="activeTab === 'mobile' ? '0' : '-1'"
                     class="min-h-[44px] px-5 py-2.5 rounded-[var(--radius-control)] text-sm font-semibold transition-colors"
-                    :class="activeTab === 'mobile' ? 'bg-[var(--color-accent)] text-white dark:text-[#080C0B]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)] hover:border-[var(--color-rule-strong)]'">
+                    :class="activeTab === 'mobile' ? 'bg-[var(--color-accent)] text-[var(--color-accent-ink)]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)] hover:border-[var(--color-rule-strong)]'">
                 Native &amp; Cross-Platform Mobile
             </button>
         </div>
@@ -343,36 +347,33 @@
                  x-show="activeTab === 'web'"
                  class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div class="lg:col-span-7">
-                    <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-accent-text)]">
-                        Digital Platform Solutions
-                    </p>
-                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-[var(--color-ink)] mt-2 mb-4">
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-[var(--color-ink)] mb-4">
                         High-Performance Web Platforms &amp; Business Automation
                     </h3>
-                    <p class="text-[var(--color-ink-muted)] text-sm sm:text-base leading-relaxed mb-6">
+                    <p class="text-[var(--color-ink-muted)] text-sm sm:text-base leading-relaxed mb-6 max-w-[65ch]">
                         Engineered web portals and transactional systems built for speed, security, and scale. Our architecture guarantees high conversion rates and dependable operations under heavy traffic.
                     </p>
-                    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium text-[var(--color-ink)]">
-                        <div class="p-3.5 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] flex items-center gap-2.5">
+                    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 pt-4 border-t border-[var(--color-rule)] text-sm font-medium text-[var(--color-ink)]">
+                        <div class="py-2 flex items-center gap-2.5">
                             <x-app-icon name="check" class="w-4 h-4 text-[var(--color-accent-text)] shrink-0" />
                             <span>Fast Response Time &lt; 50ms</span>
                         </div>
-                        <div class="p-3.5 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] flex items-center gap-2.5">
+                        <div class="py-2 flex items-center gap-2.5">
                             <x-app-icon name="check" class="w-4 h-4 text-[var(--color-accent-text)] shrink-0" />
                             <span>Enterprise Security Protection</span>
                         </div>
-                        <div class="p-3.5 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] flex items-center gap-2.5">
+                        <div class="py-2 flex items-center gap-2.5">
                             <x-app-icon name="check" class="w-4 h-4 text-[var(--color-accent-text)] shrink-0" />
                             <span>Intuitive Business Dashboard</span>
                         </div>
-                        <div class="p-3.5 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] flex items-center gap-2.5">
+                        <div class="py-2 flex items-center gap-2.5">
                             <x-app-icon name="check" class="w-4 h-4 text-[var(--color-accent-text)] shrink-0" />
                             <span>100% Accessible &amp; Conversion-Ready</span>
                         </div>
                     </dl>
                 </div>
 
-                <div class="lg:col-span-5 surface-well p-6">
+                <div class="lg:col-span-5 pt-6 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[var(--color-rule)] lg:pl-8">
                     <div class="flex items-center justify-between pb-4 border-b border-[var(--color-rule)] mb-5">
                         <span class="font-mono text-xs font-semibold text-[var(--color-ink)] uppercase tracking-wider">Web Deliverable Standards</span>
                         <span class="font-mono text-xs text-[var(--color-accent-text)]">Production Ready</span>
@@ -402,36 +403,33 @@
                  x-cloak
                  class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div class="lg:col-span-7">
-                    <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-accent-text)]">
-                        Infrastructure Resilience
-                    </p>
-                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-[var(--color-ink)] mt-2 mb-4">
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-[var(--color-ink)] mb-4">
                         Resilient Cloud Infrastructure &amp; Operational Continuity
                     </h3>
-                    <p class="text-[var(--color-ink-muted)] text-sm sm:text-base leading-relaxed mb-6">
+                    <p class="text-[var(--color-ink-muted)] text-sm sm:text-base leading-relaxed mb-6 max-w-[65ch]">
                         High-availability cloud computing foundations built to scale cleanly as your business expands, keeping mission-critical services reliable around the clock during peak traffic.
                     </p>
-                    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium text-[var(--color-ink)]">
-                        <div class="p-3.5 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] flex items-center gap-2.5">
+                    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 pt-4 border-t border-[var(--color-rule)] text-sm font-medium text-[var(--color-ink)]">
+                        <div class="py-2 flex items-center gap-2.5">
                             <x-app-icon name="check" class="w-4 h-4 text-[var(--color-accent-text)] shrink-0" />
                             <span>Data Privacy &amp; Cyber Security</span>
                         </div>
-                        <div class="p-3.5 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] flex items-center gap-2.5">
+                        <div class="py-2 flex items-center gap-2.5">
                             <x-app-icon name="check" class="w-4 h-4 text-[var(--color-accent-text)] shrink-0" />
                             <span>Automated Daily Backups</span>
                         </div>
-                        <div class="p-3.5 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] flex items-center gap-2.5">
+                        <div class="py-2 flex items-center gap-2.5">
                             <x-app-icon name="check" class="w-4 h-4 text-[var(--color-accent-text)] shrink-0" />
                             <span>Elastic Multi-Region Scalability</span>
                         </div>
-                        <div class="p-3.5 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] flex items-center gap-2.5">
+                        <div class="py-2 flex items-center gap-2.5">
                             <x-app-icon name="check" class="w-4 h-4 text-[var(--color-accent-text)] shrink-0" />
                             <span>99.99% Service Uptime SLA</span>
                         </div>
                     </dl>
                 </div>
 
-                <div class="lg:col-span-5 surface-well p-6">
+                <div class="lg:col-span-5 pt-6 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[var(--color-rule)] lg:pl-8">
                     <div class="flex items-center justify-between pb-4 border-b border-[var(--color-rule)] mb-5">
                         <span class="font-mono text-xs font-semibold text-[var(--color-ink)] uppercase tracking-wider">Cloud Infrastructure Standards</span>
                         <span class="font-mono text-xs text-[var(--color-accent-text)]">Full Client Control</span>
@@ -461,36 +459,33 @@
                  x-cloak
                  class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div class="lg:col-span-7">
-                    <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-accent-text)]">
-                        Consumer &amp; Enterprise Mobile
-                    </p>
-                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-[var(--color-ink)] mt-2 mb-4">
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-[var(--color-ink)] mb-4">
                         Responsive Mobile Applications for Customer Retention
                     </h3>
-                    <p class="text-[var(--color-ink-muted)] text-sm sm:text-base leading-relaxed mb-6">
+                    <p class="text-[var(--color-ink-muted)] text-sm sm:text-base leading-relaxed mb-6 max-w-[65ch]">
                         Native and cross-platform mobile experiences for iOS and Android that drive engagement, streamline customer transactions, and improve long-term user retention.
                     </p>
-                    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium text-[var(--color-ink)]">
-                        <div class="p-3.5 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] flex items-center gap-2.5">
+                    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 pt-4 border-t border-[var(--color-rule)] text-sm font-medium text-[var(--color-ink)]">
+                        <div class="py-2 flex items-center gap-2.5">
                             <x-app-icon name="check" class="w-4 h-4 text-[var(--color-accent-text)] shrink-0" />
                             <span>Fluid 60fps User Interface</span>
                         </div>
-                        <div class="p-3.5 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] flex items-center gap-2.5">
+                        <div class="py-2 flex items-center gap-2.5">
                             <x-app-icon name="check" class="w-4 h-4 text-[var(--color-accent-text)] shrink-0" />
                             <span>Direct Push Notifications &amp; Updates</span>
                         </div>
-                        <div class="p-3.5 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] flex items-center gap-2.5">
+                        <div class="py-2 flex items-center gap-2.5">
                             <x-app-icon name="check" class="w-4 h-4 text-[var(--color-accent-text)] shrink-0" />
                             <span>Biometric Authentication Security</span>
                         </div>
-                        <div class="p-3.5 rounded-[var(--radius-control)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] flex items-center gap-2.5">
+                        <div class="py-2 flex items-center gap-2.5">
                             <x-app-icon name="check" class="w-4 h-4 text-[var(--color-accent-text)] shrink-0" />
                             <span>Integrated Digital Payment Flows</span>
                         </div>
                     </dl>
                 </div>
 
-                <div class="lg:col-span-5 surface-well p-6">
+                <div class="lg:col-span-5 pt-6 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[var(--color-rule)] lg:pl-8">
                     <div class="flex items-center justify-between pb-4 border-b border-[var(--color-rule)] mb-5">
                         <span class="font-mono text-xs font-semibold text-[var(--color-ink)] uppercase tracking-wider">Mobile Application Standards</span>
                         <span class="font-mono text-xs text-[var(--color-accent-text)]">Store Ready</span>
@@ -520,12 +515,12 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-                <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                    Selected Portfolio
-                </p>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)] mt-2">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">
                     Proven Track Record &amp; Case Studies
                 </h2>
+                <p class="text-sm sm:text-base text-[var(--color-ink-muted)] mt-2">
+                    Production systems built for real operational teams and verified client outcomes.
+                </p>
             </div>
 
             <a href="{{ route('case-studies') }}" class="btn-editorial btn-editorial-outline self-start md:self-auto">
@@ -610,15 +605,12 @@
 <section class="py-16 md:py-24 border-t border-[var(--color-rule)] bg-[var(--color-paper-2)]/40 motion-reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-12">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                Client Perspective
-            </p>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)] mt-2">
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">
                 Partner Feedback from Production Deployments
             </h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             @foreach($testimonialsList as $testimonial)
                 <blockquote class="surface-panel p-6 sm:p-7 flex flex-col justify-between">
                     <p class="text-sm sm:text-base text-[var(--color-ink)] leading-relaxed">
@@ -645,10 +637,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-                <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                    Engineering Notes
-                </p>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)] mt-2">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">
                     Architectural Insights &amp; Analysis
                 </h2>
             </div>
@@ -704,10 +693,7 @@
 <section class="py-16 md:py-24 border-t border-[var(--color-rule)] motion-reveal">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-12">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                Transparency &amp; FAQ
-            </p>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)] mt-2">
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">
                 Frequently Asked Questions
             </h2>
             <p class="text-[var(--color-ink-muted)] text-sm sm:text-base leading-relaxed mt-3 max-w-2xl">
@@ -733,8 +719,10 @@
                 </button>
                 <div id="faq-answer-1"
                      x-show="openFaq === 1"
-                     class="mt-4 pt-4 border-t border-[var(--color-rule)] text-sm text-[var(--color-ink-muted)] leading-relaxed">
-                    Your project is engineered by our premier technical team, never outsourced to unvetted freelancers or junior-only teams. Every project is scoped, designed, and reviewed directly by our core engineering leadership and senior architects.
+                     class="mt-4 pt-4 border-t border-[var(--color-rule)]">
+                    <p class="max-w-[66ch] text-sm text-[var(--color-ink-muted)] leading-relaxed">
+                        Your project is engineered by our premier technical team, never outsourced to unvetted freelancers or junior-only teams. Every project is scoped, designed, and reviewed directly by our core engineering leadership and senior architects.
+                    </p>
                 </div>
             </div>
 
@@ -756,8 +744,10 @@
                 <div id="faq-answer-2"
                      x-show="openFaq === 2"
                      x-cloak
-                     class="mt-4 pt-4 border-t border-[var(--color-rule)] text-sm text-[var(--color-ink-muted)] leading-relaxed">
-                    Yes. We deploy directly to cloud accounts and private repositories owned by your company. Full source code, technical documentation, and administrative access are handed over with zero vendor lock-in.
+                     class="mt-4 pt-4 border-t border-[var(--color-rule)]">
+                    <p class="max-w-[66ch] text-sm text-[var(--color-ink-muted)] leading-relaxed">
+                        Yes. We deploy directly to cloud accounts and private repositories owned by your company. Full source code, technical documentation, and administrative access are handed over with zero vendor lock-in.
+                    </p>
                 </div>
             </div>
 
@@ -779,8 +769,10 @@
                 <div id="faq-answer-3"
                      x-show="openFaq === 3"
                      x-cloak
-                     class="mt-4 pt-4 border-t border-[var(--color-rule)] text-sm text-[var(--color-ink-muted)] leading-relaxed">
-                    Most functional business platforms, operational portals, and system improvements are delivered within 2 to 4 weeks through structured weekly iterations with transparent review checkpoints.
+                     class="mt-4 pt-4 border-t border-[var(--color-rule)]">
+                    <p class="max-w-[66ch] text-sm text-[var(--color-ink-muted)] leading-relaxed">
+                        Most functional business platforms, operational portals, and system improvements are delivered within 2 to 4 weeks through structured weekly iterations with transparent review checkpoints.
+                    </p>
                 </div>
             </div>
 
@@ -802,8 +794,10 @@
                 <div id="faq-answer-4"
                      x-show="openFaq === 4"
                      x-cloak
-                     class="mt-4 pt-4 border-t border-[var(--color-rule)] text-sm text-[var(--color-ink-muted)] leading-relaxed">
-                    Yes. All engagements are legally contracted under {{ $studio['legal_name'] }} with bilateral Non-Disclosure Agreements (NDA) and formal service agreements protecting your confidentiality and business interests.
+                     class="mt-4 pt-4 border-t border-[var(--color-rule)]">
+                    <p class="max-w-[66ch] text-sm text-[var(--color-ink-muted)] leading-relaxed">
+                        Yes. All engagements are legally contracted under {{ $studio['legal_name'] }} with bilateral Non-Disclosure Agreements (NDA) and formal service agreements protecting your confidentiality and business interests.
+                    </p>
                 </div>
             </div>
         </div>

@@ -8,10 +8,7 @@
 <section class="pt-10 pb-16 md:pt-14 md:pb-24">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                Legal &amp; Governance
-            </p>
-            <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[var(--color-ink)] mt-2 mb-3">
+            <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[var(--color-ink)] mb-3">
                 Terms of Service
             </h1>
             <p class="font-mono text-xs text-[var(--color-ink-muted)]">
@@ -19,7 +16,7 @@
             </p>
         </div>
 
-        <div class="surface-panel p-6 sm:p-10 space-y-8 text-[var(--color-ink-muted)] leading-relaxed text-sm sm:text-base">
+        <div class="surface-panel p-6 sm:p-10 space-y-8 text-[var(--color-ink-muted)] leading-relaxed text-sm sm:text-base [&_p]:max-w-[58ch] [&_ul]:max-w-[58ch] [&_p]:[text-wrap:pretty] [&_li]:[text-wrap:pretty]">
             <div>
                 <h2 class="font-display text-xl font-bold text-[var(--color-ink)] mb-3">1. Agreement to Terms</h2>
                 <p>
@@ -71,7 +68,7 @@
                 <p class="mb-3">
                     To clarify terms or request legal entity documentation, contact:
                 </p>
-                <dl class="surface-well p-4 border border-[var(--color-rule)] font-mono text-xs text-[var(--color-ink)] space-y-1.5">
+                <dl class="pt-4 border-t border-[var(--color-rule)] font-mono text-xs text-[var(--color-ink)] space-y-1.5">
                     <div><strong class="font-semibold">{{ $studio['legal_name'] }}</strong></div>
                     <div>Email: <a href="mailto:{{ $studio['email'] }}" class="text-[var(--color-accent-text)] hover:underline">{{ $studio['email'] }}</a></div>
                     <div>WhatsApp: {{ $studio['phone_display'] }}</div>

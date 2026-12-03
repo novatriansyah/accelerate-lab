@@ -21,11 +21,7 @@
 <section class="pt-10 pb-12 md:pt-14 md:pb-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                Technical Consultation &amp; Inquiries
-            </p>
-
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)] mt-3">
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)]">
                 Start a Conversation About Your Project
             </h1>
 
@@ -61,14 +57,11 @@
 
                 <div class="surface-panel p-6 sm:p-7 space-y-6">
                     <div>
-                        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)]">
-                            Operating Legal Entity
-                        </p>
-                        <h2 class="font-display text-2xl font-bold text-[var(--color-ink)] mt-1">
+                        <h2 class="font-display text-2xl font-bold text-[var(--color-ink)]">
                             {{ $studio['legal_name'] }}
                         </h2>
                         <p class="text-xs font-mono text-[var(--color-ink-muted)] mt-1">
-                            Accelerate Lab Engineering Studio
+                            Operating Legal Entity &middot; Accelerate Lab
                         </p>
                     </div>
 

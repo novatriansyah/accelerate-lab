@@ -60,11 +60,7 @@
         </nav>
 
         <div class="max-w-4xl">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                {{ $eyebrow }}
-            </p>
-
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)] mt-3">
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)]">
                 {{ $headline }}
             </h1>
 
@@ -97,10 +93,7 @@
 <section class="py-16 md:py-20 border-t border-[var(--color-rule)] motion-reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                Engineering Blueprint
-            </p>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-ink)] mt-2">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-ink)]">
                 {{ $sectionHeading }}
             </h2>
         </div>
@@ -109,10 +102,7 @@
             @foreach($pillars as $pillar)
                 <article class="surface-panel p-6 sm:p-7 flex flex-col justify-between">
                     <div>
-                        <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-accent-text)]">
-                            {{ $pillar['eyebrow'] }}
-                        </p>
-                        <h3 class="font-display text-xl font-bold text-[var(--color-ink)] mt-2.5 mb-3">
+                        <h3 class="font-display text-xl font-bold text-[var(--color-ink)] mb-3">
                             {{ $pillar['title'] }}
                         </h3>
                         <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">

@@ -80,10 +80,7 @@
     <div class="mb-8">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div>
-                <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                    Interactive Scoping Wizard
-                </p>
-                <h2 class="font-display text-2xl sm:text-3xl font-bold text-[var(--color-ink)] mt-1">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-[var(--color-ink)]">
                     Estimate Your Project Scope
                 </h2>
                 <p class="text-sm text-[var(--color-ink-muted)] mt-1">
@@ -220,7 +217,7 @@
                                     @click="formData.timeline = t"
                                     :aria-pressed="formData.timeline === t ? 'true' : 'false'"
                                     :class="formData.timeline === t
-                                        ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-white dark:text-[#080C0B]'
+                                        ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-accent-ink)]'
                                         : 'border-[var(--color-rule)] bg-[var(--color-paper-2)] text-[var(--color-ink)] hover:border-[var(--color-rule-strong)]'"
                                     class="min-h-[44px] py-2.5 px-4 rounded-[var(--radius-control)] border text-xs font-semibold text-center transition-colors">
                                 <span x-text="t"></span>

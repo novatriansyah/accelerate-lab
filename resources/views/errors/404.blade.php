@@ -8,12 +8,8 @@
 <section class="py-20 md:py-28">
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="surface-panel p-8 sm:p-12 text-center">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)] mb-4">
-                Status 404
-            </p>
-
             <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[var(--color-ink)] mb-4">
-                Page Not Found
+                404 &middot; Page Not Found
             </h1>
 
             <p class="text-sm sm:text-base text-[var(--color-ink-muted)] max-w-md mx-auto leading-relaxed mb-8">

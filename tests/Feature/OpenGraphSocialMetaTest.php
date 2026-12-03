@@ -34,6 +34,9 @@ class OpenGraphSocialMetaTest extends TestCase
 
     public function test_article_page_renders_article_og_type_and_custom_image(): void
     {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        \Illuminate\Support\Facades\Storage::disk('public')->put('articles/cover-sample.jpg', 'img-bytes');
+
         $author = \App\Models\User::factory()->create();
         $category = \App\Models\Category::factory()->create();
         $article = \App\Models\Article::factory()->create([
@@ -55,6 +58,9 @@ class OpenGraphSocialMetaTest extends TestCase
 
     public function test_project_page_renders_custom_og_image_when_available(): void
     {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        \Illuminate\Support\Facades\Storage::disk('public')->put('projects/telaah-preview.jpg', 'img-bytes');
+
         $project = \App\Models\Project::factory()->create([
             'title' => 'Telaah LegalTech Platform',
             'slug' => 'telaah-legaltech',

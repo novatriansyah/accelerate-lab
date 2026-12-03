@@ -8,11 +8,7 @@
 <section class="pt-10 pb-12 md:pt-14 md:pb-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                Capabilities &amp; Specializations
-            </p>
-
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)] mt-3">
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--color-ink)]">
                 Architected for Scale, Built for Extreme Performance.
             </h1>
 
@@ -47,21 +43,21 @@
                         type="button"
                         class="min-h-[44px] px-5 py-2 rounded-[var(--radius-control)] text-sm font-semibold transition-colors"
                         :aria-pressed="activeFilter === 'all' ? 'true' : 'false'"
-                        :class="activeFilter === 'all' ? 'bg-[var(--color-accent)] text-white dark:text-[#080C0B]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)]'">
+                        :class="activeFilter === 'all' ? 'bg-[var(--color-accent)] text-[var(--color-accent-ink)]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)]'">
                     All Capabilities
                 </button>
                 <button @click="activeFilter = 'development'"
                         type="button"
                         class="min-h-[44px] px-5 py-2 rounded-[var(--radius-control)] text-sm font-semibold transition-colors"
                         :aria-pressed="activeFilter === 'development' ? 'true' : 'false'"
-                        :class="activeFilter === 'development' ? 'bg-[var(--color-accent)] text-white dark:text-[#080C0B]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)]'">
+                        :class="activeFilter === 'development' ? 'bg-[var(--color-accent)] text-[var(--color-accent-ink)]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)]'">
                     Custom Development
                 </button>
                 <button @click="activeFilter = 'strategy'"
                         type="button"
                         class="min-h-[44px] px-5 py-2 rounded-[var(--radius-control)] text-sm font-semibold transition-colors"
                         :aria-pressed="activeFilter === 'strategy' ? 'true' : 'false'"
-                        :class="activeFilter === 'strategy' ? 'bg-[var(--color-accent)] text-white dark:text-[#080C0B]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)]'">
+                        :class="activeFilter === 'strategy' ? 'bg-[var(--color-accent)] text-[var(--color-accent-ink)]' : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border border-[var(--color-rule)] hover:text-[var(--color-ink)]'">
                     Product Strategy &amp; Design
                 </button>
             </div>
@@ -146,39 +142,32 @@
 <section class="py-16 md:py-20 border-t border-[var(--color-rule)] bg-[var(--color-paper-2)]/50 motion-reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-12">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-text)]">
-                Engineering Methodology
-            </p>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)] mt-2">
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">
                 How We Engineer &amp; Deliver Systems
             </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <article class="surface-panel p-6">
-                <span class="font-mono text-xl font-bold text-[var(--color-accent-text)]">01</span>
-                <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mt-3 mb-2">Technical Discovery</h3>
+                <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-2">Technical Discovery</h3>
                 <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                     Auditing current workflows, defining availability targets, scoping constraints, and drafting the system blueprint.
                 </p>
             </article>
             <article class="surface-panel p-6">
-                <span class="font-mono text-xl font-bold text-[var(--color-accent-text)]">02</span>
-                <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mt-3 mb-2">System Architecture</h3>
+                <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-2">System Architecture</h3>
                 <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                     Database normalization, API contracts, high-availability infrastructure topology, and clear security boundaries.
                 </p>
             </article>
             <article class="surface-panel p-6">
-                <span class="font-mono text-xl font-bold text-[var(--color-accent-text)]">03</span>
-                <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mt-3 mb-2">Test-Driven Sprints</h3>
+                <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-2">Test-Driven Sprints</h3>
                 <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                     Strict TDD implementation with automated verification gates running on every branch commit before review.
                 </p>
             </article>
             <article class="surface-panel p-6">
-                <span class="font-mono text-xl font-bold text-[var(--color-accent-text)]">04</span>
-                <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mt-3 mb-2">Zero-Downtime Rollout</h3>
+                <h3 class="font-display text-lg font-bold text-[var(--color-ink)] mb-2">Zero-Downtime Rollout</h3>
                 <p class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
                     Safe production rollout checklists, structured handoff training, and observable health telemetry.
                 </p>
