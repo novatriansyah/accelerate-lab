@@ -282,7 +282,7 @@
 
     <main class="preview-viewport">
         <div class="frame-wrapper mode-desktop" id="frame-wrapper">
-            <iframe id="demo-frame" src="{{ route('demos.preview', $demo->slug) }}" title="{{ $demo->title }} Preview"></iframe>
+            <iframe id="demo-frame" src="{{ route('demos.preview', $demo->slug) }}" title="{{ $demo->title }} Preview" sandbox="allow-scripts allow-forms allow-popups"></iframe>
         </div>
     </main>
 

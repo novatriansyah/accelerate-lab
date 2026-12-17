@@ -39,6 +39,8 @@ class DemoController extends Controller
 
         return response($demo->getProcessedHtmlContent(), 200, [
             'Content-Type' => 'text/html; charset=UTF-8',
+            'Content-Security-Policy' => 'sandbox allow-scripts allow-forms allow-popups',
+            'X-Content-Type-Options' => 'nosniff',
         ]);
     }
 

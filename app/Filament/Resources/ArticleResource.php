@@ -48,7 +48,7 @@ class ArticleResource extends Resource
                                     ->visibility('public')
                                     ->directory('articles')
                                     ->maxSize(5120)
-                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'])
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                                     ->columnSpanFull(),
                             ])
                             ->columns(2),

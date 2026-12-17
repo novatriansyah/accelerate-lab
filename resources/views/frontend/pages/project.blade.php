@@ -100,7 +100,7 @@
                         Project Overview &amp; Context
                     </h2>
                     <div class="prose prose-slate dark:prose-invert max-w-none text-[var(--color-ink-muted)] leading-relaxed">
-                        {!! $project->description !!}
+                        {!! \App\Support\HtmlSanitizer::sanitize($project->description) !!}
                     </div>
                 </div>
 
@@ -110,7 +110,7 @@
                             Business &amp; Technical Challenge
                         </h2>
                         <div class="prose prose-slate dark:prose-invert max-w-none text-[var(--color-ink-muted)] leading-relaxed">
-                            {!! $project->challenge !!}
+                            {!! \App\Support\HtmlSanitizer::sanitize($project->challenge) !!}
                         </div>
                     </div>
                 @endif
@@ -121,7 +121,7 @@
                             Engineering Solution
                         </h2>
                         <div class="prose prose-slate dark:prose-invert max-w-none text-[var(--color-ink-muted)] leading-relaxed">
-                            {!! $project->solution !!}
+                            {!! \App\Support\HtmlSanitizer::sanitize($project->solution) !!}
                         </div>
                     </div>
                 @endif

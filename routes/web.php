@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/demos/{slug}', [DemoController::class, 'showcase'])->name('demos.showcase');
 Route::get('/demos/{slug}/preview', [DemoController::class, 'preview'])->name('demos.preview');
-Route::post('/demos/{slug}/verify', [DemoController::class, 'verifyPasscode'])->name('demos.verify');
+Route::post('/demos/{slug}/verify', [DemoController::class, 'verifyPasscode'])->middleware('throttle:5,1')->name('demos.verify');
 
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/sitemap.xml', [SitemapController::class, 'index']);
@@ -69,7 +69,17 @@ Route::get('/storage/{path}', function (string $path) {
         abort(404);
     }
 
-    return response()->file($realPath);
+    $headers = [
+        'X-Content-Type-Options' => 'nosniff',
+    ];
+
+    if (strtolower(pathinfo($realPath, PATHINFO_EXTENSION)) === 'svg') {
+        $filename = basename($realPath);
+        $headers['Content-Disposition'] = 'attachment; filename="' . $filename . '"';
+        $headers['Content-Security-Policy'] = 'sandbox';
+    }
+
+    return response()->file($realPath, $headers);
 })->where('path', '.*');
 
 

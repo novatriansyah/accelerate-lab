@@ -114,7 +114,7 @@
         @endif
 
         <div class="prose prose-lg dark:prose-invert max-w-none text-[var(--color-ink)] leading-relaxed space-y-6">
-            {!! $article->content !!}
+            {!! \App\Support\HtmlSanitizer::sanitize($article->content) !!}
         </div>
 
         <div class="mt-14 pt-8 border-t border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-4">

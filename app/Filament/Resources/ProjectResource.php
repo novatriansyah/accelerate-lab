@@ -77,7 +77,7 @@ class ProjectResource extends Resource
                                     ->visibility('public')
                                     ->directory('projects')
                                     ->maxSize(5120)
-                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml']),
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp']),
 
                                 Forms\Components\FileUpload::make('gallery')
                                     ->multiple()
@@ -86,7 +86,7 @@ class ProjectResource extends Resource
                                     ->visibility('public')
                                     ->directory('projects/gallery')
                                     ->maxSize(5120)
-                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'])
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                                     ->reorderable(),
                             ]),
                     ])

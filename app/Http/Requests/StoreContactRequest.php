@@ -50,6 +50,7 @@ class StoreContactRequest extends FormRequest
                         }
                     } catch (\Throwable $e) {
                         \Illuminate\Support\Facades\Log::warning('Turnstile verification network failure: ' . $e->getMessage());
+                        $fail('The CAPTCHA verification service is temporarily unavailable. Please try again.');
                     }
                 }
             ],

@@ -37,7 +37,7 @@ class TeamMemberResource extends Resource
                             ->visibility('public')
                             ->directory('team-members')
                             ->maxSize(5120)
-                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'])
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                             ->columnSpanFull(),
                         Forms\Components\Textarea::make('bio')
                             ->rows(3)

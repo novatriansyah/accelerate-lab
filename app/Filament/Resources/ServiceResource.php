@@ -53,7 +53,7 @@ class ServiceResource extends Resource
                             ->visibility('public')
                             ->directory('services')
                             ->maxSize(5120)
-                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'])
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                             ->label('Hero Image')
                             ->helperText('Recommended size: 1200x800px. Used in service page headers.')
                             ->columnSpanFull(),

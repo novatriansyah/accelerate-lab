@@ -97,7 +97,7 @@
                             Technical Specification &amp; Scope
                         </h2>
                         <div class="prose prose-slate dark:prose-invert max-w-none text-[var(--color-ink-muted)] leading-relaxed">
-                            {!! $service->content !!}
+                            {!! \App\Support\HtmlSanitizer::sanitize($service->content) !!}
                         </div>
                     </div>
                 @endif

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Hash;
 
 class Demo extends Model
 {
@@ -25,9 +26,14 @@ class Demo extends Model
         'is_active',
     ];
 
+    protected $hidden = [
+        'access_passcode',
+    ];
+
     protected $casts = [
         'is_active' => 'boolean',
         'assets' => 'array',
+        'access_passcode' => 'hashed',
     ];
 
 
@@ -43,11 +49,21 @@ class Demo extends Model
 
     public function verifyPasscode(?string $passcode): bool
     {
-        if (!$this->isPasscodeProtected()) {
+        if (! $this->isPasscodeProtected()) {
             return true;
         }
 
-        return !empty($passcode) && hash_equals((string) $this->access_passcode, (string) $passcode);
+        if ($passcode === null || $passcode === '') {
+            return false;
+        }
+
+        $stored = (string) $this->access_passcode;
+
+        if (Hash::isHashed($stored)) {
+            return Hash::check($passcode, $stored);
+        }
+
+        return hash_equals($stored, $passcode);
     }
 
     public function getProcessedHtmlContent(): string

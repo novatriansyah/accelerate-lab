@@ -21,17 +21,40 @@ class LeadExporter extends Exporter
         ];
     }
 
+    public static function sanitizeSpreadsheetValue(mixed $value): string
+    {
+        if ($value === null) {
+            return '';
+        }
+
+        $str = (string) $value;
+        if ($str === '') {
+            return '';
+        }
+
+        $firstChar = $str[0];
+        if (in_array($firstChar, ['=', '+', '-', '@', "\t", "\r"], true)) {
+            return "'" . $str;
+        }
+
+        return $str;
+    }
+
     public static function getColumns(): array
     {
         return [
             ExportColumn::make('id')
                 ->label('ID'),
-            ExportColumn::make('name'),
-            ExportColumn::make('email'),
-            ExportColumn::make('company'),
+            ExportColumn::make('name')
+                ->formatStateUsing(fn ($state) => self::sanitizeSpreadsheetValue($state)),
+            ExportColumn::make('email')
+                ->formatStateUsing(fn ($state) => self::sanitizeSpreadsheetValue($state)),
+            ExportColumn::make('company')
+                ->formatStateUsing(fn ($state) => self::sanitizeSpreadsheetValue($state)),
             ExportColumn::make('phone')
-                ->formatStateUsing(fn ($state) => "\t" . $state),
-            ExportColumn::make('message'),
+                ->formatStateUsing(fn ($state) => "\t" . self::sanitizeSpreadsheetValue($state)),
+            ExportColumn::make('message')
+                ->formatStateUsing(fn ($state) => self::sanitizeSpreadsheetValue($state)),
             ExportColumn::make('status')
                 ->formatStateUsing(fn ($state) => $state?->getLabel() ?? $state?->value ?? ''),
             ExportColumn::make('created_at'),
